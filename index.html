@@ -1,244 +1,242 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<title>AMR Bot</title>
+<html lang="en"><head>
+<meta charset="utf-8"><title>AMR Bot</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="AMR Bot">
-<meta name="theme-color" content="#0a0a0a">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="icon" href="icon.png">
-<link rel="manifest" href="manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="AMR Bot">
+<meta name="theme-color" content="#0a0a0a"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon.png"><link rel="manifest" href="manifest.json">
 <style>
-:root{--bg:#0a0a0a;--card:#151515;--card2:#1d1d1d;--line:#2a2a2a;--gold:#d4af37;--gold2:#f1d27a;--ink:#f2f2f2;--mut:#8d8d8d;--grn:#2ecc71;--red:#e74c3c}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,sans-serif;padding:env(safe-area-inset-top) 0 calc(env(safe-area-inset-bottom) + 80px)}
-.wrap{max-width:520px;margin:0 auto;padding:14px 16px}
-header{display:flex;align-items:center;justify-content:space-between;padding:6px 0 14px}
-.brand{font-size:24px;font-weight:700;letter-spacing:.3px;color:var(--gold)}
-.brand small{display:block;font-size:12px;color:var(--mut);font-weight:500;letter-spacing:0}
-.pill{font-size:13px;padding:6px 12px;border-radius:20px;background:var(--card2);color:var(--mut);display:flex;align-items:center;gap:6px}
+:root{--bg:#0a0a0a;--card:#161616;--bd:#262626;--ink:#fff;--mut:#8e8e93;--g:#30d158;--r:#ff453a;--o:#ff9f0a}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{background:var(--bg);color:var(--ink);font:16px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif}
+body{padding:env(safe-area-inset-top) 0 calc(env(safe-area-inset-bottom) + 86px)}
+.wrap{max-width:520px;margin:0 auto;padding:12px 16px}
+header{display:flex;justify-content:space-between;align-items:center;padding:6px 4px 14px}
+.brand{font-size:24px;font-weight:800;letter-spacing:.6px}
+.brand small{display:block;font-size:12px;font-weight:500;color:var(--mut);letter-spacing:0}
+.pill{display:flex;align-items:center;gap:7px;font-size:13px;padding:7px 12px;border-radius:20px;background:var(--card);border:1px solid var(--bd)}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--mut)}
-.on .dot{background:var(--grn);box-shadow:0 0 8px var(--grn)} .on{color:var(--grn)}
-.off .dot{background:var(--red)} .off{color:var(--red)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:12px}
-.hero{background:linear-gradient(160deg,#1c1a12,#121212 60%);border-color:#3a3220}
+.live .dot{background:var(--g);animation:pulse 1.8s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(48,209,88,.65)}70%{box-shadow:0 0 0 9px rgba(48,209,88,0)}100%{box-shadow:0 0 0 0 rgba(48,209,88,0)}}
+h1{font-size:28px;font-weight:800;padding:4px 4px 12px}
+.white{background:#fff;color:#000;border-radius:24px;padding:18px;margin-bottom:12px}
+.white .lbl{color:#6e6e73}
 .lbl{font-size:13px;color:var(--mut)}
-.big{font-size:38px;font-weight:700;letter-spacing:-.5px;margin:2px 0}
-.pl{font-size:16px;font-weight:600}
-.up{color:var(--grn)} .dn{color:var(--red)}
-.bar{height:8px;background:#262626;border-radius:4px;margin-top:12px;overflow:hidden}
-.bar i{display:block;height:100%;background:linear-gradient(90deg,#b8932a,var(--gold2));width:0;border-radius:4px;transition:width .6s}
-.row{display:flex;justify-content:space-between;align-items:center}
+.big{font-size:40px;font-weight:800;letter-spacing:-.5px;margin:2px 0 6px;font-variant-numeric:tabular-nums}
+.chip{display:inline-block;font-size:13px;font-weight:700;padding:5px 10px;border-radius:10px;background:rgba(0,0,0,.07)}
+.spark{width:100%;height:60px;margin-top:8px;display:block}
+.prog{height:6px;border-radius:3px;background:rgba(0,0,0,.09);margin-top:6px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--g);border-radius:3px;width:0;transition:width .8s ease}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:12px}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
-.stat b{display:block;font-size:20px;margin-top:2px}
-.status{font-size:14px;color:var(--gold2);margin-top:10px}
-.btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
-button{font:inherit;border:0;border-radius:14px;padding:16px;font-weight:700;font-size:16px;color:#fff;cursor:pointer;transition:transform .08s,opacity .2s}
-button:active{transform:scale(.97)}
-.run{background:#1f7a45} .run.act{background:var(--grn);box-shadow:0 0 0 2px #7ff0ad inset}
-.pause{background:#5a4510;color:var(--gold2)} .pause.act{background:var(--gold);color:#111}
-.close{background:#7a1f1f;width:100%;margin-bottom:12px}
-h2{font-size:15px;color:var(--gold);margin:20px 4px 8px;font-weight:600}
-.set{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:12px}
-.f{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line);gap:12px}
-.f:last-child{border-bottom:0}
-.f span{font-size:15px} .f em{display:block;font-style:normal;font-size:12px;color:var(--mut)}
-input[type=number],select{background:var(--card2);color:var(--ink);border:1px solid #333;border-radius:10px;padding:8px 10px;font:16px inherit;width:96px;text-align:right}
+.tile{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:12px 14px}
+.tile b{display:block;font-size:21px;margin-top:4px;font-variant-numeric:tabular-nums}
+.ico{display:inline-flex;width:24px;height:24px;border-radius:7px;background:#fff;color:#000;align-items:center;justify-content:center;font-size:13px;font-weight:700;margin-right:7px;vertical-align:-6px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:2px 14px;margin-bottom:12px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 2px;font-size:15px;border-bottom:1px solid var(--bd)}
+.row:last-child{border-bottom:0}
+.row b{text-align:right;font-variant-numeric:tabular-nums}
+.g{color:var(--g)}.r{color:var(--r)}.o{color:var(--o)}.m{color:var(--mut)}
+.btns{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+button{font:inherit;border:0;cursor:pointer;transition:transform .12s ease,opacity .2s}
+button:active{transform:scale(.96)}
+.b{border-radius:16px;padding:15px 0;font-weight:800;font-size:15px}
+.b1{background:#fff;color:#000}.b2{background:var(--card);color:#fff;border:1px solid var(--bd)}.b3{background:transparent;color:var(--r);border:1.5px solid var(--r)}
+.b1.on{box-shadow:0 0 0 2px var(--g) inset}
+.wide{width:100%;margin-bottom:12px}
+.sec{font-size:12px;letter-spacing:.7px;color:var(--mut);text-transform:uppercase;margin:8px 6px}
+.tag{font-size:11px;font-weight:800;padding:3px 8px;border-radius:7px;margin-right:8px}
+.tb{background:#0f3d1e;color:var(--g)}.ts{background:#3d1414;color:var(--r)}
+.hl{display:grid;grid-template-columns:1.1fr 1fr 1fr;font-size:15px}
+.hl span{padding:10px 2px;border-bottom:1px solid var(--bd);font-variant-numeric:tabular-nums}
+.hl span:nth-child(3n+2),.hl span:nth-child(3n){text-align:right}
+.search{width:100%;background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px 14px;color:#fff;font:16px inherit;margin-bottom:12px}
+.fold{background:var(--card);border:1px solid var(--bd);border-radius:18px;margin-bottom:10px;overflow:hidden}
+.fh{display:flex;justify-content:space-between;align-items:center;padding:15px;font-weight:700;font-size:16px}
+.fh .m{font-weight:500;font-size:14px}
+.chev{display:inline-block;transition:transform .25s}
+.fold.open .chev{transform:rotate(90deg)}
+.fb{display:none;padding:0 14px 6px}.fold.open .fb{display:block}
+.f{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--bd);font-size:15px}
+.f span{flex:1}
+input[type=number],select{background:#242424;color:#fff;border:1px solid #333;border-radius:10px;padding:8px 10px;font:16px inherit;width:96px;text-align:right}
 select{width:130px;text-align:left}
-.sw{position:relative;width:52px;height:31px;flex:none}
-.sw input{opacity:0;width:0;height:0}
-.sw i{position:absolute;inset:0;background:#3a3a3a;border-radius:20px;transition:.2s}
-.sw i:before{content:"";position:absolute;width:27px;height:27px;left:2px;top:2px;background:#fff;border-radius:50%;transition:.2s}
-.sw input:checked+i{background:var(--gold)} .sw input:checked+i:before{transform:translateX(21px)}
-.save{position:fixed;left:16px;right:16px;bottom:calc(env(safe-area-inset-bottom) + 12px);max-width:488px;margin:0 auto;background:var(--gold);color:#111;display:none;box-shadow:0 8px 30px #000}
-.save.show{display:block}
-.pos{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
-.pos:last-child{border-bottom:0}
-.tag{font-size:12px;font-weight:700;padding:2px 8px;border-radius:6px;margin-right:6px}
-.tb{background:#123d25;color:var(--grn)} .ts{background:#4a1616;color:#ff8a7d}
-.mut{color:var(--mut);font-size:14px}
-.toast{position:fixed;top:calc(env(safe-area-inset-top) + 10px);left:50%;transform:translateX(-50%) translateY(-120px);background:#222;border:1px solid var(--gold);color:var(--ink);padding:10px 18px;border-radius:14px;font-size:14px;transition:transform .3s;z-index:9}
-.toast.show{transform:translateX(-50%) translateY(0)}
-.modal{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center;z-index:8;padding:24px}
+.sw{position:relative;width:50px;height:30px;flex:none}.sw input{opacity:0;width:0;height:0}
+.sw i{position:absolute;inset:0;background:#3a3a3c;border-radius:16px;transition:.2s}
+.sw i:before{content:"";position:absolute;width:26px;height:26px;left:2px;top:2px;background:#fff;border-radius:50%;transition:.2s}
+.sw input:checked+i{background:var(--g)}.sw input:checked+i:before{transform:translateX(20px)}
+.save{position:fixed;left:16px;right:16px;bottom:calc(env(safe-area-inset-bottom) + 84px);max-width:488px;margin:0 auto;background:#fff;color:#000;display:none;box-shadow:0 10px 30px #000;z-index:5}
+.save.show{display:block;animation:up .3s ease}
+@keyframes up{from{transform:translateY(20px);opacity:0}to{transform:none;opacity:1}}
+.page{display:none}.page.on{display:block;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+nav{position:fixed;left:0;right:0;bottom:0;background:rgba(10,10,10,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--bd);display:grid;grid-template-columns:repeat(4,1fr);padding:10px 0 calc(env(safe-area-inset-bottom) + 10px);z-index:6}
+nav button{background:none;color:var(--mut);font-size:11px;display:flex;flex-direction:column;align-items:center;gap:3px}
+nav button i{font-style:normal;font-size:21px;line-height:1}
+nav button.on{color:#fff}
+.toast{position:fixed;top:calc(env(safe-area-inset-top) + 10px);left:50%;transform:translate(-50%,-140px);background:#fff;color:#000;font-weight:700;padding:11px 18px;border-radius:14px;font-size:14px;transition:transform .35s cubic-bezier(.2,.9,.3,1.2);z-index:9;white-space:nowrap}
+.toast.show{transform:translate(-50%,0)}
+.flashG{animation:fg .9s ease}.flashR{animation:fr .9s ease}
+@keyframes fg{0%{box-shadow:0 0 0 0 rgba(48,209,88,.9)}100%{box-shadow:0 0 0 18px rgba(48,209,88,0)}}
+@keyframes fr{0%{box-shadow:0 0 0 0 rgba(255,69,58,.9)}100%{box-shadow:0 0 0 18px rgba(255,69,58,0)}}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.75);display:none;align-items:center;justify-content:center;padding:24px;z-index:10}
 .modal.show{display:flex}
-.modal .card{max-width:360px;width:100%;text-align:center}
-.setup input{width:100%;text-align:left;margin:10px 0}
-.foot{text-align:center;color:#555;font-size:12px;margin-top:20px}
-</style>
-</head>
-<body>
+.modal .white{max-width:360px;width:100%;text-align:center}
+.modal input{width:100%;text-align:left;margin:12px 0;background:#f2f2f7;color:#000;border:1px solid #ddd;border-radius:12px;padding:12px;font:16px inherit}
+.empty{color:var(--mut);padding:14px 2px;font-size:15px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
 <div class="wrap">
-<header>
-  <div class="brand">AMR Bot<small id="acct">Connecting…</small></div>
-  <div class="pill" id="conn"><span class="dot"></span><span id="connt">Offline</span></div>
-</header>
+<header><div class="brand">AMR BOT<small id="acct">Connecting…</small></div><div class="pill" id="conn"><span class="dot"></span><span id="connt">Offline</span></div></header>
 
-<div class="card" id="hlcard">
-  <div class="row"><span class="lbl">Gold price now</span><span class="lbl" id="hlsym"></span></div>
-  <div class="big" id="pxnow" style="font-size:30px">—</div>
-  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px 10px;font-size:14px;margin-top:8px" id="hlgrid">
-    <span class="mut">Timeframe</span><span class="mut" style="text-align:right">High</span><span class="mut" style="text-align:right">Low</span>
+<section class="page on" id="p-home">
+  <div class="white" id="hero">
+    <div class="lbl">Balance</div>
+    <div class="big" id="bal">$0.00</div>
+    <span class="chip" id="day">Today $0.00</span>
+    <svg class="spark" id="spark" viewBox="0 0 300 60" preserveAspectRatio="none"><path id="sparkA" fill="rgba(0,0,0,.07)"/><polyline id="sparkL" fill="none" stroke="#000" stroke-width="2.5" stroke-linejoin="round"/></svg>
+    <div style="display:flex;justify-content:space-between;font-size:13px;color:#6e6e73"><span id="goalt">Goal —</span><span id="goalp"></span></div>
+    <div class="prog"><i id="gbar"></i></div>
   </div>
+  <div class="grid">
+    <div class="tile"><span class="ico">◎</span><span class="lbl">Gold now</span><b id="px">—</b></div>
+    <div class="tile"><span class="ico">%</span><span class="lbl">Win rate</span><b id="wr">0%</b></div>
+    <div class="tile"><span class="ico">↑</span><span class="lbl">Day high</span><b class="g" id="dh">—</b></div>
+    <div class="tile"><span class="ico">↓</span><span class="lbl">Day low</span><b class="r" id="dl">—</b></div>
+  </div>
+  <div class="card">
+    <div class="row"><span class="m">Trend H1 · M15 · bot</span><b id="trend">—</b></div>
+    <div class="row"><span class="m">Next news</span><b class="o" id="news">—</b></div>
+    <div class="row"><span class="m">Open trades</span><b id="openr">—</b></div>
+    <div class="row"><span class="m">Status</span><b id="st" style="font-weight:600;font-size:14px">—</b></div>
+  </div>
+  <div class="btns"><button class="b b1" id="brun">▶ RUN</button><button class="b b2" id="bpause">❚❚ PAUSE</button><button class="b b3" id="bclose">✕ CLOSE</button></div>
+</section>
+
+<section class="page" id="p-market">
+  <h1>Market</h1>
+  <div class="white"><div class="lbl" id="msym">Gold now</div><div class="big" id="mpx">—</div><div class="g" style="font-size:14px;font-weight:600" id="mchg"></div></div>
+  <div class="card" style="padding:4px 14px"><div class="hl" id="hlgrid"></div></div>
+  <div class="card">
+    <div class="row"><span class="m">Trend H1 · M15 · bot</span><b id="mtrend">—</b></div>
+    <div class="row"><span class="m">Next news</span><b class="o" id="mnews">—</b></div>
+    <div class="row"><span class="m">Spread</span><b id="spr">—</b></div>
+  </div>
+</section>
+
+<section class="page" id="p-trades">
+  <h1>Trades</h1>
+  <div class="white" style="display:flex;justify-content:space-between"><div><div class="lbl">Open now</div><div class="big" style="font-size:32px" id="topen">0 / 0</div></div><div style="text-align:right"><div class="lbl">Floating</div><div class="big" style="font-size:32px" id="tfloat">$0.00</div></div></div>
+  <div class="sec">Open</div><div class="card" id="poslist"><div class="empty">No open trades</div></div>
+  <div class="sec" id="closedh">Closed today</div><div class="card" id="closedlist"><div class="empty">Nothing closed yet today</div></div>
+  <button class="b wide" style="background:#fff;color:var(--r)" id="bclose2">✕ CLOSE ALL TRADES</button>
+</section>
+
+<section class="page" id="p-settings">
+  <h1>Settings</h1>
+  <input class="search" id="q" placeholder="Search settings" autocomplete="off">
+  <div id="allset"></div>
+  <button class="b b2 wide" id="chkey" style="margin-top:6px">Change app key</button>
+  <div class="empty" style="text-align:center;font-size:12px">AMR Bot · demo trading carries no real money; real trading can lose money.</div>
+</section>
 </div>
 
-<div class="card hero">
-  <div class="row"><span class="lbl">Balance</span><span class="lbl" id="sym">—</span></div>
-  <div class="big" id="bal">$0.00</div>
-  <div class="pl" id="day">Today $0.00</div>
-  <div class="bar"><i id="gbar"></i></div>
-  <div class="row" style="margin-top:6px"><span class="lbl" id="goalt">Goal —</span><span class="lbl" id="eq">Equity —</span></div>
-  <div class="status" id="st">Waiting for the bot…</div>
-</div>
-
-<div class="grid">
-  <div class="stat"><span class="lbl">Win rate</span><b id="wr">0%</b></div>
-  <div class="stat"><span class="lbl">Open trades</span><b id="op">0 / 0</b></div>
-  <div class="stat"><span class="lbl">Wins · Losses</span><b id="wl">0 · 0</b></div>
-  <div class="stat"><span class="lbl">Avg win · loss</span><b id="avg">$0 · $0</b></div>
-</div>
-
-<div class="btns">
-  <button class="run" id="brun">▶ RUN</button>
-  <button class="pause" id="bpause">❚❚ PAUSE</button>
-</div>
-<button class="close" id="bclose">✕ CLOSE ALL TRADES</button>
-
-<h2>Open trades</h2>
-<div class="card" id="pos"><div class="mut">No open trades</div></div>
-
-<h2>Market now</h2>
-<div class="card">
-  <div class="pos"><span class="mut">Trend H1 · M15 · bot</span><b id="trend">—</b></div>
-  <div class="pos"><span class="mut">Next news</span><b id="news" style="color:var(--gold2)">—</b></div>
-  <div class="pos"><span class="mut">Spread</span><b id="spr">—</b></div>
-</div>
-
-<div id="allset"></div>
-<button class="pause" style="width:100%;margin-top:14px" id="chkey">Change app key</button>
-<div class="foot">AMR Bot v5 · Demo trading carries no real money. Real trading can lose money.</div>
-</div>
-
-<button class="save" id="save">Save settings to bot</button>
+<button class="b save" id="save">Save to bot</button>
+<nav id="nav"><button class="on" data-p="home"><i>⌂</i>Home</button><button data-p="market"><i>◫</i>Market</button><button data-p="trades"><i>⇄</i>Trades</button><button data-p="settings"><i>⚙</i>Settings</button></nav>
 <div class="toast" id="toast"></div>
 
-<div class="modal" id="mclose"><div class="card">
-  <h2 style="margin-top:0">Close all trades?</h2>
-  <p class="mut">Every open bot trade closes now and the bot pauses.</p>
-  <div class="btns"><button class="pause" id="cno">Cancel</button><button class="close" style="margin:0" id="cyes">Close all</button></div>
-</div></div>
-
-<div class="modal" id="msetup"><div class="card setup">
-  <h2 style="margin-top:0">Connect your bot</h2>
-  <p class="mut">Open the link Claude sent you, or paste your app key.</p>
-  <input type="text" id="keyin" placeholder="App key" autocomplete="off">
-  <button class="run" style="width:100%" id="keyok">Connect</button>
-</div></div>
+<div class="modal" id="mclose"><div class="white"><h2 style="font-size:20px">Close all trades?</h2><p class="lbl" style="margin:8px 0 14px">Every open bot trade closes now and the bot pauses.</p>
+<div class="btns" style="grid-template-columns:1fr 1fr;margin:0"><button class="b" style="background:#f2f2f7;color:#000" id="cno">Cancel</button><button class="b" style="background:var(--r);color:#fff" id="cyes">Close all</button></div></div></div>
+<div class="modal" id="msetup"><div class="white"><h2 style="font-size:20px">Connect your bot</h2><p class="lbl" style="margin-top:6px">Paste your app key once. The app remembers it.</p>
+<input type="text" id="keyin" placeholder="App key" autocomplete="off"><button class="b wide" style="background:#000;color:#fff;margin:0" id="keyok">Connect</button></div></div>
 
 <script>
-
-const SCHEMA=[{"g": "Market", "k": "mkt", "t": "mkt", "l": "Market: Gold or Bitcoin"}, {"g": "Market", "k": "BTC24h", "t": "b", "l": "Bitcoin: trade all hours"}, {"g": "Trend and entries", "k": "tf", "t": "tf", "l": "Entry timeframe (30 minutes)"}, {"g": "Trend and entries", "k": "htf", "t": "b", "l": "Strict trend: 1-hour + 15-min + entry timeframe must agree"}, {"g": "Trend and entries", "k": "ns", "t": "b", "l": "NON-STOP: always trade, never wait (follows short-term direction)"}, {"g": "Trend and entries", "k": "adx", "t": "d", "l": "Min trend strength (ADX, 0 = off)"}, {"g": "Trend and entries", "k": "str", "t": "d", "l": "Don't buy tops / sell bottoms: max distance from trend line (ATR x)"}, {"g": "Trend and entries", "k": "atrx", "t": "d", "l": "Skip wild spikes: ATR above X times normal (0 = off)"}, {"g": "Trend and entries", "k": "buy", "t": "b", "l": "Allow BUY"}, {"g": "Trend and entries", "k": "sell", "t": "b", "l": "Allow SELL"}, {"g": "Trades", "k": "maxopen", "t": "i", "l": "Max open trades at once"}, {"g": "Trades", "k": "auto", "t": "b", "l": "Auto: more trades + bigger lots as balance grows"}, {"g": "Trades", "k": "BalancePerStep", "t": "d", "l": "Auto: every $X balance = +1 trade and +1x lot"}, {"g": "Trades", "k": "cap", "t": "i", "l": "Auto: never more open trades than this"}, {"g": "Trades", "k": "Ride", "t": "b", "l": "Let big moves run: a fast jump switches the trade to ride mode"}, {"g": "Trades", "k": "RideJump", "t": "d", "l": "...when price jumps $ in the trade's favour"}, {"g": "Trades", "k": "RideWindowSec", "t": "i", "l": "...within this many seconds of opening"}, {"g": "Trades", "k": "RideTrail", "t": "d", "l": "...then follow $ behind the best price (locks jump minus this)"}, {"g": "Trades", "k": "MicroTrail", "t": "d", "l": "In profit: keep the trade while it rises, close on the first $ pullback"}, {"g": "Trades", "k": "SRTrades", "t": "b", "l": "Support/resistance trades: SELL at resistance, BUY at support"}, {"g": "Trades", "k": "SRZoneUSD", "t": "d", "l": "...price must come within $ of the level"}, {"g": "Trades", "k": "SRStopUSD", "t": "d", "l": "...stop $ beyond the level"}, {"g": "Trades", "k": "FVGTrades", "t": "b", "l": "FVG trades: in the trend, enter when price returns into a fair value gap"}, {"g": "Trades", "k": "Sessions", "t": "b", "l": "Session trades: Asia-range breakout at London open + New York open burst"}, {"g": "Trades", "k": "SummerTime", "t": "b", "l": "US/UK summer time (sessions 1 hour earlier in Dubai)"}, {"g": "Trades", "k": "NoTopBuy", "t": "b", "l": "Do not BUY tops / SELL bottoms (5-min RSI and stretch check)"}, {"g": "Trades", "k": "Burst", "t": "i", "l": "Open this many trades on each signal..."}, {"g": "Trades", "k": "BurstGapSec", "t": "i", "l": "...one every X seconds (not all in one shot)"}, {"g": "Trades", "k": "gap", "t": "i", "l": "Min seconds between new trades"}, {"g": "Trades", "k": "AutoSpeed", "t": "b", "l": "Auto speed: gap and lot adjust to how fast gold moves"}, {"g": "Trades", "k": "GapSlowUSD", "t": "d", "l": "Gap when gold is slow $"}, {"g": "Trades", "k": "GapFastUSD", "t": "d", "l": "Gap when gold is fast $"}, {"g": "Trades", "k": "LotFast", "t": "d", "l": "Lot size when gold is fast"}, {"g": "Trades", "k": "GapUSD", "t": "d", "l": "Fixed gap $ (used only when Auto speed is off)"}, {"g": "Trades", "k": "dist", "t": "d", "l": "Next trade only after price moved (ATR x) from the last entry"}, {"g": "Trades", "k": "maxday", "t": "i", "l": "Max trades per day"}, {"g": "Trades", "k": "lotg", "t": "d", "l": "Gold lot size"}, {"g": "Trades", "k": "lotb", "t": "d", "l": "Bitcoin lot size"}, {"g": "Trades", "k": "MaxSpreadGold", "t": "i", "l": "Gold: skip if spread above (points)"}, {"g": "Trades", "k": "MaxSpreadBTC", "t": "i", "l": "Bitcoin: skip if spread above (points)"}, {"g": "Exits: wins bigger than losses", "k": "mlt", "t": "d", "l": "Max loss per trade $"}, {"g": "Exits: wins bigger than losses", "k": "sl", "t": "d", "l": "Stop loss = ATR x (capped by max loss $)"}, {"g": "Exits: wins bigger than losses", "k": "rr", "t": "d", "l": "Take profit = stop loss x (1.5 = win 1.5x the loss)"}, {"g": "Exits: wins bigger than losses", "k": "lock", "t": "d", "l": "Smart lock starts when trade profit reaches $"}, {"g": "Exits: wins bigger than losses", "k": "keep", "t": "d", "l": "...then lock at least $ of profit (break-even+)"}, {"g": "Exits: wins bigger than losses", "k": "give", "t": "d", "l": "Instant close if trade gives back % of its best profit"}, {"g": "Exits: wins bigger than losses", "k": "qp", "t": "d", "l": "Close EACH trade the moment it is in real profit $ (after commission)"}, {"g": "Exits: wins bigger than losses", "k": "flip", "t": "b", "l": "Close if the 15-min trend turns against the trade"}, {"g": "Exits: wins bigger than losses", "k": "bp", "t": "d", "l": "Close ALL when together in profit $ (0 = off)"}, {"g": "Exits: wins bigger than losses", "k": "bl", "t": "d", "l": "Close ALL when together losing $ (0 = off)"}, {"g": "Exits: wins bigger than losses", "k": "Rescue", "t": "b", "l": "Rescue trade: one bigger trade to cover a losing basket"}, {"g": "Exits: wins bigger than losses", "k": "RescueTriggerUSD", "t": "d", "l": "...when the basket is losing $ or more"}, {"g": "Exits: wins bigger than losses", "k": "RescueLot", "t": "d", "l": "...rescue lot size (once per basket, only with the 30-min trend)"}, {"g": "Exits: wins bigger than losses", "k": "PairClose", "t": "b", "l": "Winners pay losers: close worst loser + best winner together"}, {"g": "Exits: wins bigger than losses", "k": "PairMinUSD", "t": "d", "l": "...when the two together are at least +$"}, {"g": "Scale-up (0.01 > 0.02 > 0.03) - risky", "k": "su", "t": "b", "l": "Scale-up mode"}, {"g": "Scale-up (0.01 > 0.02 > 0.03) - risky", "k": "step", "t": "d", "l": "Add next after price moved $ against"}, {"g": "Scale-up (0.01 > 0.02 > 0.03) - risky", "k": "smax", "t": "i", "l": "Max trades in the set"}, {"g": "Daily safety", "k": "dt", "t": "d", "l": "Daily target % (0 = never stop)"}, {"g": "Daily safety", "k": "dml", "t": "d", "l": "Daily max loss % (0 = off: NON-STOP, keeps trading after any loss)"}, {"g": "Daily safety", "k": "streak", "t": "i", "l": "Pause after X losses in a row (0 = never)"}, {"g": "Daily safety", "k": "PauseMinutes", "t": "i", "l": "Pause length (minutes)"}, {"g": "Growth and profit lock", "k": "GrowLots", "t": "b", "l": "Grow with balance: lots AND $ targets x1 per $1000 (x2 at $2000...)"}, {"g": "Growth and profit lock", "k": "DayLockStartUSD", "t": "d", "l": "Daily profit lock starts when today reaches +$ (0 = off)"}, {"g": "Growth and profit lock", "k": "DayLockKeepUSD", "t": "d", "l": "...then never let today fall below +$ (closes all, rests till 2 AM)"}, {"g": "Growth and profit lock", "k": "WeekendBTC", "t": "b", "l": "Weekends: switch to Bitcoin automatically (gold is closed)"}, {"g": "Account and safety (v4.20)", "k": "CommPerLotRT", "t": "d", "l": "Commission $ per 1 lot, open+close (Zero gold = 11, Raw = 7, Standard = 0)"}, {"g": "Account and safety (v4.20)", "k": "GapATR", "t": "d", "l": "Gap = 5-min ATR x this (sized to gold's speed)"}, {"g": "Account and safety (v4.20)", "k": "MaxTotalLots", "t": "d", "l": "Max total open lots (grows with balance)"}, {"g": "Account and safety (v4.20)", "k": "FridayClose", "t": "b", "l": "Gold: close all before the weekend close, skip first hour Monday"}, {"g": "Big goal", "k": "goal", "t": "d", "l": "Goal balance $"}, {"g": "Big goal", "k": "gstart", "t": "d", "l": "Starting balance for the goal $"}, {"g": "Hours (Dubai)", "k": "sh", "t": "i", "l": "Start hour (same as stop = all hours)"}, {"g": "Hours (Dubai)", "k": "eh", "t": "i", "l": "Stop hour"}, {"g": "Hours (Dubai)", "k": "RolloverHour", "t": "i", "l": "New trading day starts (Dubai hour)"}, {"g": "Hours (Dubai)", "k": "DubaiUTCOffset", "t": "i", "l": "Dubai = UTC+4"}, {"g": "News", "k": "news", "t": "b", "l": "Watch high-impact USD news"}, {"g": "News", "k": "NewsMinsBefore", "t": "i", "l": "No new trades X min before news"}, {"g": "News", "k": "NewsMinsAfter", "t": "i", "l": "No new trades X min after news"}, {"g": "News", "k": "NewsCloseMin", "t": "i", "l": "Close bot trades X min before news (0 = off)"}, {"g": "Other", "k": "PhoneAlerts", "t": "b", "l": "Push alerts (daily stops, news, goal)"}, {"g": "Other", "k": "AlertEveryTrade", "t": "b", "l": "Also push every trade (many messages)"}, {"g": "Other", "k": "PanelSize", "t": "d", "l": "Panel size (0.8 small - 1.5 big)"}];
-{
-  const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  let html='', g='';
-  for(const it of SCHEMA){
-    if(it.g!==g){ if(g) html+='</div>'; g=it.g; html+='<h2>'+esc(g)+'</h2><div class="set">'; }
-    const lab=esc(it.l.replace(/^\.\.\.\s*/,''));
-    let ctl;
-    if(it.t==='b') ctl='<span class="sw"><input type="checkbox" data-k="'+it.k+'"><i></i></span>';
-    else if(it.t==='mkt') ctl='<select data-k="'+it.k+'" data-t="i"><option value="0">Gold</option><option value="1">Bitcoin</option></select>';
-    else if(it.t==='tf') ctl='<select data-k="'+it.k+'" data-t="i"><option value="1">1 minute</option><option value="5">5 minutes</option><option value="15">15 minutes</option><option value="30">30 minutes</option><option value="60">1 hour</option></select>';
-    else ctl='<input type="number" step="'+(it.t==='i'?'1':'0.01')+'" data-k="'+it.k+'">';
-    html+='<label class="f"><span>'+lab+'</span>'+ctl+'</label>';
-  }
-  if(g) html+='</div>';
-  document.getElementById('allset').innerHTML=html;
-}
+const SCHEMA=[{"g": "Market", "k": "mkt", "t": "mkt", "l": "Market: Gold or Bitcoin"}, {"g": "Market", "k": "BTC24h", "t": "b", "l": "Bitcoin: trade all hours"}, {"g": "Trend and entries", "k": "tf", "t": "tf", "l": "Entry timeframe (30 minutes)"}, {"g": "Trend and entries", "k": "htf", "t": "b", "l": "Strict trend: 1-hour + 15-min + entry timeframe must agree"}, {"g": "Trend and entries", "k": "ns", "t": "b", "l": "NON-STOP: always trade, never wait (follows short-term direction)"}, {"g": "Trend and entries", "k": "adx", "t": "d", "l": "Min trend strength (ADX, 0 = off)"}, {"g": "Trend and entries", "k": "str", "t": "d", "l": "Don't buy tops / sell bottoms: max distance from trend line (ATR x)"}, {"g": "Trend and entries", "k": "atrx", "t": "d", "l": "Skip wild spikes: ATR above X times normal (0 = off)"}, {"g": "Trend and entries", "k": "buy", "t": "b", "l": "Allow BUY"}, {"g": "Trend and entries", "k": "sell", "t": "b", "l": "Allow SELL"}, {"g": "Trades", "k": "maxopen", "t": "i", "l": "Max open trades at once"}, {"g": "Trades", "k": "auto", "t": "b", "l": "Auto: more trades + bigger lots as balance grows"}, {"g": "Trades", "k": "BalancePerStep", "t": "d", "l": "Auto: every $X balance = +1 trade and +1x lot"}, {"g": "Trades", "k": "cap", "t": "i", "l": "Auto: never more open trades than this"}, {"g": "Trades", "k": "Ride", "t": "b", "l": "Let big moves run: a fast jump switches the trade to ride mode"}, {"g": "Trades", "k": "RideJump", "t": "d", "l": "...when price jumps $ in the trade's favour"}, {"g": "Trades", "k": "RideWindowSec", "t": "i", "l": "...within this many seconds of opening"}, {"g": "Trades", "k": "RideTrail", "t": "d", "l": "...then follow $ behind the best price (locks jump minus this)"}, {"g": "Trades", "k": "MicroTrail", "t": "d", "l": "In profit: keep the trade while it rises, close on the first $ pullback"}, {"g": "Trades", "k": "SRTrades", "t": "b", "l": "Support/resistance trades: SELL at resistance, BUY at support"}, {"g": "Trades", "k": "SRZoneUSD", "t": "d", "l": "...price must come within $ of the level"}, {"g": "Trades", "k": "SRStopUSD", "t": "d", "l": "...stop $ beyond the level"}, {"g": "Trades", "k": "FVGTrades", "t": "b", "l": "FVG trades: in the trend, enter when price returns into a fair value gap"}, {"g": "Trades", "k": "Sessions", "t": "b", "l": "Session trades: Asia-range breakout at London open + New York open burst"}, {"g": "Trades", "k": "SummerTime", "t": "b", "l": "US/UK summer time (sessions 1 hour earlier in Dubai)"}, {"g": "Trades", "k": "FastMove", "t": "b", "l": "Fast move trade: gold moves $X within seconds -> trade that way at once"}, {"g": "Trades", "k": "FastMoveUSD", "t": "d", "l": "...move size $"}, {"g": "Trades", "k": "FastMoveSec", "t": "i", "l": "...within this many seconds"}, {"g": "Trades", "k": "NoTopBuy", "t": "b", "l": "Do not BUY tops / SELL bottoms (5-min RSI and stretch check)"}, {"g": "Trades", "k": "Burst", "t": "i", "l": "Open this many trades on each signal..."}, {"g": "Trades", "k": "BurstGapSec", "t": "i", "l": "...one every X seconds (not all in one shot)"}, {"g": "Trades", "k": "gap", "t": "i", "l": "Min seconds between new trades"}, {"g": "Trades", "k": "AutoSpeed", "t": "b", "l": "Auto speed: gap and lot adjust to how fast gold moves"}, {"g": "Trades", "k": "GapSlowUSD", "t": "d", "l": "Gap when gold is slow $"}, {"g": "Trades", "k": "GapFastUSD", "t": "d", "l": "Gap when gold is fast $"}, {"g": "Trades", "k": "LotFast", "t": "d", "l": "Lot size when gold is fast"}, {"g": "Trades", "k": "GapUSD", "t": "d", "l": "Fixed gap $ (used only when Auto speed is off)"}, {"g": "Trades", "k": "dist", "t": "d", "l": "Next trade only after price moved (ATR x) from the last entry"}, {"g": "Trades", "k": "maxday", "t": "i", "l": "Max trades per day"}, {"g": "Trades", "k": "lotg", "t": "d", "l": "Gold lot size"}, {"g": "Trades", "k": "lotb", "t": "d", "l": "Bitcoin lot size"}, {"g": "Trades", "k": "MaxSpreadGold", "t": "i", "l": "Gold: skip if spread above (points)"}, {"g": "Trades", "k": "MaxSpreadBTC", "t": "i", "l": "Bitcoin: skip if spread above (points)"}, {"g": "Exits: wins bigger than losses", "k": "mlt", "t": "d", "l": "Max loss per trade $"}, {"g": "Exits: wins bigger than losses", "k": "sl", "t": "d", "l": "Stop loss = ATR x (capped by max loss $)"}, {"g": "Exits: wins bigger than losses", "k": "rr", "t": "d", "l": "Take profit = stop loss x (1.5 = win 1.5x the loss)"}, {"g": "Exits: wins bigger than losses", "k": "lock", "t": "d", "l": "Smart lock starts when trade profit reaches $"}, {"g": "Exits: wins bigger than losses", "k": "keep", "t": "d", "l": "...then lock at least $ of profit (break-even+)"}, {"g": "Exits: wins bigger than losses", "k": "give", "t": "d", "l": "Instant close if trade gives back % of its best profit"}, {"g": "Exits: wins bigger than losses", "k": "qp", "t": "d", "l": "Close EACH trade the moment it is in real profit $ (after commission)"}, {"g": "Exits: wins bigger than losses", "k": "flip", "t": "b", "l": "Close if the 15-min trend turns against the trade"}, {"g": "Exits: wins bigger than losses", "k": "bp", "t": "d", "l": "Close ALL when together in profit $ (0 = off)"}, {"g": "Exits: wins bigger than losses", "k": "bl", "t": "d", "l": "Close ALL when together losing $ (0 = off)"}, {"g": "Exits: wins bigger than losses", "k": "Rescue", "t": "b", "l": "Rescue trade: one bigger trade to cover a losing basket"}, {"g": "Exits: wins bigger than losses", "k": "RescueTriggerUSD", "t": "d", "l": "...when the basket is losing $ or more"}, {"g": "Exits: wins bigger than losses", "k": "RescueLot", "t": "d", "l": "...rescue lot size (once per basket, only with the 30-min trend)"}, {"g": "Exits: wins bigger than losses", "k": "PairClose", "t": "b", "l": "Winners pay losers: close worst loser + best winner together"}, {"g": "Exits: wins bigger than losses", "k": "PairMinUSD", "t": "d", "l": "...when the two together are at least +$"}, {"g": "Scale-up (0.01 > 0.02 > 0.03) - risky", "k": "su", "t": "b", "l": "Scale-up mode"}, {"g": "Scale-up (0.01 > 0.02 > 0.03) - risky", "k": "step", "t": "d", "l": "Add next after price moved $ against"}, {"g": "Scale-up (0.01 > 0.02 > 0.03) - risky", "k": "smax", "t": "i", "l": "Max trades in the set"}, {"g": "Daily safety", "k": "dt", "t": "d", "l": "Daily target % (0 = never stop)"}, {"g": "Daily safety", "k": "dml", "t": "d", "l": "Daily max loss % (0 = off: NON-STOP, keeps trading after any loss)"}, {"g": "Daily safety", "k": "streak", "t": "i", "l": "Pause after X losses in a row (0 = never)"}, {"g": "Daily safety", "k": "PauseMinutes", "t": "i", "l": "Pause length (minutes)"}, {"g": "Growth and profit lock", "k": "GrowLots", "t": "b", "l": "Grow with balance: lots AND $ targets x1 per $1000 (x2 at $2000...)"}, {"g": "Growth and profit lock", "k": "DayLockStartUSD", "t": "d", "l": "Daily profit lock starts when today reaches +$ (0 = off)"}, {"g": "Growth and profit lock", "k": "DayLockKeepUSD", "t": "d", "l": "...then never let today fall below +$ (closes all, rests till 2 AM)"}, {"g": "Growth and profit lock", "k": "WeekendBTC", "t": "b", "l": "Weekends: switch to Bitcoin automatically (gold is closed)"}, {"g": "Account and safety (v4.20)", "k": "CommPerLotRT", "t": "d", "l": "Commission $ per 1 lot, open+close (Zero gold = 11, Raw = 7, Standard = 0)"}, {"g": "Account and safety (v4.20)", "k": "GapATR", "t": "d", "l": "Gap = 5-min ATR x this (sized to gold's speed)"}, {"g": "Account and safety (v4.20)", "k": "MaxTotalLots", "t": "d", "l": "Max total open lots (grows with balance)"}, {"g": "Account and safety (v4.20)", "k": "FridayClose", "t": "b", "l": "Gold: close all before the weekend close, skip first hour Monday"}, {"g": "Big goal", "k": "goal", "t": "d", "l": "Goal balance $"}, {"g": "Big goal", "k": "gstart", "t": "d", "l": "Starting balance for the goal $"}, {"g": "Hours (Dubai)", "k": "sh", "t": "i", "l": "Start hour (same as stop = all hours)"}, {"g": "Hours (Dubai)", "k": "eh", "t": "i", "l": "Stop hour"}, {"g": "Hours (Dubai)", "k": "RolloverHour", "t": "i", "l": "New trading day starts (Dubai hour)"}, {"g": "Hours (Dubai)", "k": "DubaiUTCOffset", "t": "i", "l": "Dubai = UTC+4"}, {"g": "News", "k": "news", "t": "b", "l": "Watch high-impact USD news"}, {"g": "News", "k": "NewsMinsBefore", "t": "i", "l": "No new trades X min before news"}, {"g": "News", "k": "NewsMinsAfter", "t": "i", "l": "No new trades X min after news"}, {"g": "News", "k": "NewsCloseMin", "t": "i", "l": "Close bot trades X min before news (0 = off)"}, {"g": "Other", "k": "PhoneAlerts", "t": "b", "l": "Push alerts (daily stops, news, goal)"}, {"g": "Other", "k": "AlertEveryTrade", "t": "b", "l": "Also push every trade (many messages)"}, {"g": "Other", "k": "PanelSize", "t": "d", "l": "Panel size (0.8 small - 1.5 big)"}];
 {
 const DB='https://amr-bot-b8b58-default-rtdb.firebaseio.com/bots/';
 const $=i=>document.getElementById(i);
-let key='';
-const ck=()=>{ const m=document.cookie.match(/(?:^|; )amrkey=([^;]+)/); return m?decodeURIComponent(m[1]):''; };
-const saveKey=v=>{ try{localStorage.setItem('amrkey',v);}catch(e){} document.cookie='amrkey='+encodeURIComponent(v)+'; max-age=315360000; path=/; SameSite=Lax; Secure'; };
-try{ key=localStorage.getItem('amrkey')||''; }catch(e){}
-if(!key) key=ck();
-if(location.hash.length>10 && location.hash!=='#reset'){ key=location.hash.slice(1); }
-if(key) saveKey(key);
-if(location.hash) history.replaceState(null,'',location.pathname);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const vib=()=>{try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}};
+// ---------- key: asked once, kept in two places
+const ck=()=>{const m=document.cookie.match(/(?:^|; )amrkey=([^;]+)/);return m?decodeURIComponent(m[1]):'';};
+const saveKey=v=>{try{localStorage.setItem('amrkey',v)}catch(e){} document.cookie='amrkey='+encodeURIComponent(v)+'; max-age=315360000; path=/; SameSite=Lax; Secure';};
+let key='';try{key=localStorage.getItem('amrkey')||''}catch(e){} if(!key)key=ck();
+if(location.hash.length>10&&location.hash!=='#reset')key=location.hash.slice(1);
+if(key)saveKey(key); if(location.hash)history.replaceState(null,'',location.pathname);
 const url=p=>DB+encodeURIComponent(key)+p+'.json';
-let dirty=false, last=null;
+// ---------- tabs
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{vib();document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id==='p-'+b.dataset.p));scrollTo({top:0,behavior:'smooth'});});
+// ---------- settings folds
+{let html='',g='',cnt={};SCHEMA.forEach(i=>cnt[i.g]=(cnt[i.g]||0)+1);
+ for(const it of SCHEMA){ if(it.g!==g){ if(g)html+='</div></div>'; g=it.g; html+='<div class="fold"><div class="fh"><span>'+esc(g)+'</span><span><span class="m" style="transform:none;display:inline">'+cnt[g]+'</span> <span class="m chev">›</span></span></div><div class="fb">'; }
+  const lab=esc(it.l.replace(/^\.\.\.\s*/,'')); let c;
+  if(it.t==='b')c='<span class="sw"><input type="checkbox" data-k="'+it.k+'"><i></i></span>';
+  else if(it.t==='mkt')c='<select data-k="'+it.k+'"><option value="0">Gold</option><option value="1">Bitcoin</option></select>';
+  else if(it.t==='tf')c='<select data-k="'+it.k+'"><option value="1">1 minute</option><option value="5">5 minutes</option><option value="15">15 minutes</option><option value="30">30 minutes</option><option value="60">1 hour</option></select>';
+  else c='<input type="number" inputmode="decimal" step="'+(it.t==='i'?'1':'0.01')+'" data-k="'+it.k+'">';
+  html+='<label class="f" data-s="'+esc((g+' '+it.l).toLowerCase())+'"><span>'+lab+'</span>'+c+'</label>'; }
+ if(g)html+='</div></div>'; $('allset').innerHTML=html;}
+document.querySelectorAll('.fh').forEach(h=>h.onclick=()=>{vib();h.parentNode.classList.toggle('open');});
+$('q').oninput=()=>{const q=$('q').value.trim().toLowerCase();document.querySelectorAll('.fold').forEach(fd=>{let any=false;fd.querySelectorAll('.f').forEach(f=>{const ok=!q||f.dataset.s.includes(q);f.style.display=ok?'':'none';any=any||ok;});fd.style.display=any?'':'none';fd.classList.toggle('open',!!q&&any);});};
 const fields=[...document.querySelectorAll('[data-k]')];
+let dirty=false;
+fields.forEach(f=>f.addEventListener('input',()=>{dirty=true;f.dataset.t='1';$('save').classList.add('show');}));
+function fill(cur){ if(dirty||!cur)return; fields.forEach(f=>{const v=cur[f.dataset.k]; if(v===undefined)return; f.dataset.l='1'; if(f.type==='checkbox')f.checked=!!v; else if(document.activeElement!==f)f.value=v;}); }
+// ---------- smooth numbers (no blinking: text only changes)
+const shown={};
+function roll(id,val,fmt){const el=$(id);if(!el)return;const from=shown[id]??val;shown[id]=val;if(from===val){el.textContent=fmt(val);return;}
+ const t0=performance.now(),d=500;const step=t=>{const k=Math.min(1,(t-t0)/d),e=1-Math.pow(1-k,3);el.textContent=fmt(from+(val-from)*e);if(k<1)requestAnimationFrame(step);};requestAnimationFrame(step);}
 const money=v=>(v<0?'-$':'$')+Math.abs(v).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
-function toast(t){const e=$('toast');e.textContent=t;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),2200);}
-function fill(cur){ if(dirty||!cur) return; fields.forEach(f=>{const v=cur[f.dataset.k]; if(v===undefined) return; f.dataset.loaded='1'; if(f.type==='checkbox') f.checked=!!v; else f.value=v;}); }
+const p2=v=>Number(v).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const setT=(id,t)=>{const e=$(id);if(e&&e.textContent!==t)e.textContent=t;};
+const setH=(id,h)=>{const e=$(id);if(e&&e._h!==h){e._h=h;e.innerHTML=h;}};
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),2300);}
+// ---------- equity sparkline (kept on the phone)
+let hist=[];try{hist=JSON.parse(localStorage.getItem('amrhist')||'[]')}catch(e){}
+function spark(eq){const now=Date.now();if(!hist.length||now-hist[hist.length-1][0]>60000){hist.push([now,eq]);hist=hist.filter(h=>now-h[0]<86400000).slice(-300);try{localStorage.setItem('amrhist',JSON.stringify(hist))}catch(e){}}
+ const pts=hist.map(h=>h[1]).concat([eq]);if(pts.length<2)return;const mn=Math.min(...pts),mx=Math.max(...pts),rg=(mx-mn)||1;
+ const xy=pts.map((v,i)=>[(i/(pts.length-1))*300,56-((v-mn)/rg)*50]);const line=xy.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ');
+ $('sparkL').setAttribute('points',line);$('sparkA').setAttribute('d','M'+xy.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' L')+' L300 60 L0 60Z');}
+const LAB=c=>{c=String(c||'').replace(/^AMR\s*/,'');const m={'SR sell':'Resistance SELL','SR buy':'Support BUY','FVG buy':'FVG BUY','FVG sell':'FVG SELL','rescue':'Rescue','burst':'Trend set','v4':'Trend','v3':'Trend','v3 scale':'Scale-up','FAST BUY':'Fast move BUY','FAST SELL':'Fast move SELL'};return m[c]||c||'Trend';};
+const ar=d=>d>0?'▲':d<0?'▼':'■';
+let lastClosed=null;
 function render(s){
-  last=s;
-  const age=Date.now()/1000-(s.ts||0), live=age<20;
-  $('conn').className='pill '+(live?'on':'off'); $('connt').textContent=live?'Live':'Bot offline';
-  $('acct').textContent=(s.demo?'Demo':'REAL')+' · '+(s.acct||'');
-  $('sym').textContent=s.sym||'';
-  $('bal').textContent=money(s.bal||0);
-  const d=s.day||0; $('day').className='pl '+(d>=0?'up':'dn'); $('day').textContent='Today '+(d>=0?'+':'')+money(d)+'  ('+(d>=0?'+':'')+(s.pct||0).toFixed(2)+'%)';
-  const goal=(s.cur&&s.cur.goal)||0, st=s.start||s.bal||0;
-  const gp=goal>st?Math.max(0,Math.min(100,(s.bal-st)/(goal-st)*100)):0;
-  $('gbar').style.width=gp+'%'; $('goalt').textContent=goal?('Goal '+money(goal).replace('.00','')+' · '+gp.toFixed(1)+'%'):'No goal set';
-  $('eq').textContent='Equity '+money(s.eq||0);
-  $('st').textContent=live?('● '+(s.st||'')+(s.algo?'':' — turn Algo Trading ON in MT5')):'● Mac or MT5 is off, bot not reachable';
-  $('wr').textContent=Math.round(s.wr||0)+'%';
-  $('op').textContent=(s.open||0)+' / '+(s.cap||0);
-  $('wl').textContent=(s.w||0)+' · '+(s.l||0);
-  $('avg').textContent='$'+(s.aw||0).toFixed(2)+' · $'+(s.al||0).toFixed(2);
-  $('brun').classList.toggle('act',!!s.run); $('bpause').classList.toggle('act',!s.run);
-  $('brun').textContent=s.run?'● RUNNING':'▶ RUN'; $('bpause').textContent=s.run?'❚❚ PAUSE':'● PAUSED';
-  const p=s.pos||[];
-  $('pos').innerHTML=p.length?p.map(x=>`<div class="pos"><span><span class="tag ${x.ty==='BUY'?'tb':'ts'}">${x.ty==='BUY'?'BUY':'SELL'}</span>${Number(x.lt).toFixed(2)} @ ${Number(x.op)}</span><b class="${x.pf>=0?'up':'dn'}">${x.pf>=0?'+':''}${money(Number(x.pf))}</b></div>`).join(''):'<div class="mut">No open trades</div>';
-  const ar=d=>d>0?'▲':d<0?'▼':'■';
-  $('trend').textContent=ar(s.trH1||0)+' '+ar(s.trM15||0)+' '+ar(s.trTF||0);
-  $('news').textContent=s.news||'—'; $('news').style.color=s.newsNear?'var(--red)':'var(--gold2)';
-  $('spr').textContent=(s.spread!=null?s.spread+' pts':'—');
-  if(s.hl){
-    const px=Number(s.px||0); $('pxnow').textContent=px?px.toFixed(2):'—'; $('hlsym').textContent=s.sym||'';
-    let h='<span class="mut">Timeframe</span><span class="mut" style="text-align:right">High</span><span class="mut" style="text-align:right">Low</span>';
-    for(const [n,hi,lo] of s.hl){
-      const nh=px&&hi&&px>=hi-0.5, nl=px&&lo&&px<=lo+0.5;
-      h+='<span>'+n+'</span><b style="text-align:right;color:'+(nh?'var(--grn)':'var(--ink)')+'">'+Number(hi).toFixed(2)+'</b><b style="text-align:right;color:'+(nl?'var(--red)':'var(--ink)')+'">'+Number(lo).toFixed(2)+'</b>';
-    }
-    $('hlgrid').innerHTML=h;
-  }
-  fill(s.cur);
+ const live=Date.now()/1000-(s.ts||0)<20;
+ $('conn').className='pill'+(live?' live':''); setT('connt',live?'Live · '+(s.sym||'').replace(/m$/,''):'Bot offline');
+ setT('acct',(s.demo?'Demo':'REAL')+' · '+(s.acct||''));
+ roll('bal',s.bal||0,money); spark(s.eq||s.bal||0);
+ const d=s.day||0; setT('day',(d>=0?'▲ Today +':'▼ Today ')+money(d)+' · '+(d>=0?'+':'')+(s.pct||0).toFixed(1)+'%'); $('day').style.color=d>=0?'#1a9e45':'#d9302a';
+ const goal=(s.cur&&s.cur.goal)||0,st=s.start||s.bal||0,gp=goal>st?Math.max(0,Math.min(100,(s.bal-st)/(goal-st)*100)):0;
+ setT('goalt',goal?'Goal '+money(goal).replace('.00',''):'No goal'); setT('goalp',gp.toFixed(1)+'%'); $('gbar').style.width=gp+'%';
+ if(s.px){roll('px',Number(s.px),p2);roll('mpx',Number(s.px),p2);}
+ setT('wr',Math.round(s.wr||0)+'%');
+ const hl=s.hl||[]; const day=hl.find(h=>h[0]==='Day'); if(day){setT('dh',p2(day[1]));setT('dl',p2(day[2]));}
+ const tr=ar(s.trH1||0)+' '+ar(s.trM15||0)+' '+ar(s.trTF||0), tc=(s.trTF||0)>0?'g':(s.trTF||0)<0?'r':'m';
+ setT('trend',tr);$('trend').className=tc;setT('mtrend',tr);$('mtrend').className=tc;
+ setT('news',s.news||'—');setT('mnews',s.news||'—');$('news').className=$('mnews').className=s.newsNear?'r':'o';
+ setT('openr',(s.open||0)+' / '+(s.cap||0)+' · '+(s.pos||[]).reduce((a,p)=>a+Number(p.pf),0).toFixed(2));
+ setT('st',live?(s.st||'')+(s.algo?'':' · Algo Trading OFF'):'Mac or MT5 is off');
+ setT('spr',s.spread!=null?s.spread+' pts':'—'); setT('msym',(s.sym||'Gold')+' · now');
+ if(day&&s.px){const ch=Number(s.px)-Number(day[2]);setT('mchg','Day range '+p2(Number(day[1])-Number(day[2])));}
+ setH('hlgrid','<span class="m">Timeframe</span><span class="m">High</span><span class="m">Low</span>'+hl.map(h=>{const nh=s.px&&s.px>=h[1]-0.5,nl=s.px&&s.px<=h[2]+0.5;return '<span>'+esc(h[0])+'</span><span class="'+(nh?'g':'')+'">'+p2(h[1])+'</span><span class="'+(nl?'r':'')+'">'+p2(h[2])+'</span>';}).join(''));
+ $('brun').classList.toggle('on',!!s.run); setT('brun',s.run?'● RUNNING':'▶ RUN'); setT('bpause',s.run?'❚❚ PAUSE':'● PAUSED');
+ const pos=s.pos||[],fl=pos.reduce((a,p)=>a+Number(p.pf),0);
+ setT('topen',(s.open||0)+' / '+(s.cap||0)); setT('tfloat',(fl>=0?'+':'')+money(fl)); $('tfloat').className='big '+(fl>=0?'g':'r'); $('tfloat').style.fontSize='32px';
+ setH('poslist',pos.length?pos.map(p=>'<div class="row"><span><span class="tag '+(p.ty==='BUY'?'tb':'ts')+'">'+p.ty+'</span>'+Number(p.lt).toFixed(2)+' · '+esc(p.op)+'</span><b class="'+(p.pf>=0?'g':'r')+'">'+(p.pf>=0?'+':'')+money(Number(p.pf))+'</b></div>').join(''):'<div class="empty">No open trades</div>');
+ const cl=s.closed||[]; setT('closedh','Closed today · '+((s.w||0)+(s.l||0)));
+ setH('closedlist',cl.length?cl.map(c=>'<div class="row"><span class="m">'+esc(c[0])+' · '+esc(LAB(c[2]))+'</span><b class="'+(c[3]>=0?'g':'r')+'">'+(c[3]>=0?'+':'')+money(Number(c[3]))+'</b></div>').join(''):'<div class="empty">Nothing closed yet today</div>');
+ if(cl.length){const k=cl[0].join('|'); if(lastClosed&&k!==lastClosed){const w=cl[0][3]>=0; $('hero').classList.remove('flashG','flashR'); void $('hero').offsetWidth; $('hero').classList.add(w?'flashG':'flashR'); toast((w?'✓ Closed +':'✕ Closed ')+money(Number(cl[0][3]))+' · '+LAB(cl[0][2]));} lastClosed=k;}
+ fill(s.cur);
 }
-async function poll(){
-  if(!key) return;
-  try{ const r=await fetch(url('/status'),{cache:'no-store'}); if(r.ok){ const s=await r.json(); if(s) render(s); else { $('st').textContent='● Waiting for the bot to connect…'; } } }
-  catch(e){ $('conn').className='pill off'; $('connt').textContent='No internet'; }
+async function poll(){ if(!key)return; try{const r=await fetch(url('/status'),{cache:'no-store'}); if(r.ok){const s=await r.json(); if(s)render(s); else setT('st','Waiting for the bot…');}}catch(e){$('conn').className='pill';setT('connt','No internet');} }
+async function cmd(a,l){vib();try{const r=await fetch(url('/ctl/cmd'),{method:'PUT',body:JSON.stringify({id:Date.now(),a})});toast(r.ok?l+' sent':'Could not send');setTimeout(poll,2500);}catch(e){toast('No internet');}}
+$('brun').onclick=()=>cmd('run','Run'); $('bpause').onclick=()=>cmd('pause','Pause');
+const askClose=()=>{vib();$('mclose').classList.add('show');}; $('bclose').onclick=askClose; $('bclose2').onclick=askClose;
+$('cno').onclick=()=>$('mclose').classList.remove('show'); $('cyes').onclick=()=>{$('mclose').classList.remove('show');cmd('closeall','Close all');};
+$('save').onclick=async()=>{vib();const o={v:Date.now()};for(const f of fields){if(f.dataset.l!=='1'&&!f.dataset.t)continue;if(f.type==='checkbox')o[f.dataset.k]=f.checked;else{if(f.value==='')continue;const n=Number(f.value);if(!isNaN(n))o[f.dataset.k]=n;}}
+ try{const r=await fetch(url('/ctl/set'),{method:'PUT',body:JSON.stringify(o)});if(r.ok){dirty=false;$('save').classList.remove('show');toast('✓ Saved · bot updates in seconds');}else toast('Could not save');}catch(e){toast('No internet');}};
+$('keyok').onclick=()=>{const v=$('keyin').value.trim();if(v.length<10){toast('Paste the full key');return;}key=v;saveKey(v);$('msetup').classList.remove('show');poll();};
+$('chkey').onclick=()=>{try{localStorage.removeItem('amrkey')}catch(e){} document.cookie='amrkey=; max-age=0; path=/'; key=''; $('keyin').value=''; $('msetup').classList.add('show');};
+if(!key)$('msetup').classList.add('show');
+poll(); setInterval(poll,2000); document.addEventListener('visibilitychange',()=>{if(!document.hidden)poll();});
 }
-async function cmd(a,label){
-  if(navigator.vibrate) navigator.vibrate(15);
-  try{ const r=await fetch(url('/ctl/cmd'),{method:'PUT',body:JSON.stringify({id:Date.now(),a})}); toast(r.ok?label+' sent':'Could not send'); setTimeout(poll,2500); }
-  catch(e){ toast('No internet'); }
-}
-$('brun').onclick=()=>cmd('run','Run');
-$('bpause').onclick=()=>cmd('pause','Pause');
-$('bclose').onclick=()=>$('mclose').classList.add('show');
-$('cno').onclick=()=>$('mclose').classList.remove('show');
-$('cyes').onclick=()=>{ $('mclose').classList.remove('show'); cmd('closeall','Close all'); };
-fields.forEach(f=>f.addEventListener('input',()=>{dirty=true;f.dataset.touched='1';$('save').classList.add('show');}));
-$('save').onclick=async()=>{
-  const o={v:Date.now()};
-  for(const f of fields){ if(f.dataset.loaded!=='1' && !f.dataset.touched) continue; if(f.type==='checkbox') o[f.dataset.k]=f.checked; else { if(f.value==='') continue; const n=Number(f.value); if(isNaN(n)) continue; o[f.dataset.k]=n; } }
-  try{ const r=await fetch(url('/ctl/set'),{method:'PUT',body:JSON.stringify(o)}); if(r.ok){ dirty=false; $('save').classList.remove('show'); toast('Saved — bot updates in a few seconds'); } else toast('Could not save'); }
-  catch(e){ toast('No internet'); }
-};
-$('keyok').onclick=()=>{ const v=$('keyin').value.trim(); if(v.length<10){ toast('Paste the full key'); return; } key=v; saveKey(v); $('msetup').classList.remove('show'); poll(); };
-$('chkey').onclick=()=>{ try{localStorage.removeItem('amrkey');}catch(e){} document.cookie='amrkey=; max-age=0; path=/'; key=''; $('keyin').value=''; $('msetup').classList.add('show'); $('keyin').focus(); };
-if(!key) $('msetup').classList.add('show');
-poll(); setInterval(poll,2000);
-document.addEventListener('visibilitychange',()=>{ if(!document.hidden) poll(); });
-}
-</script>
-</body>
-</html>
+</script></body></html>
