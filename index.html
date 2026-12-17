@@ -160,7 +160,7 @@ let dirty=false, last=null;
 const fields=[...document.querySelectorAll('[data-k]')];
 const money=v=>(v<0?'-$':'$')+Math.abs(v).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
 function toast(t){const e=$('toast');e.textContent=t;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),2200);}
-function fill(cur){ if(dirty||!cur) return; fields.forEach(f=>{const v=cur[f.dataset.k]; if(v===undefined) return; if(f.type==='checkbox') f.checked=!!v; else f.value=v;}); }
+function fill(cur){ if(dirty||!cur) return; fields.forEach(f=>{const v=cur[f.dataset.k]; if(v===undefined) return; f.dataset.loaded='1'; if(f.type==='checkbox') f.checked=!!v; else f.value=v;}); }
 function render(s){
   last=s;
   const age=Date.now()/1000-(s.ts||0), live=age<20;
@@ -203,10 +203,10 @@ $('bpause').onclick=()=>cmd('pause','Pause');
 $('bclose').onclick=()=>$('mclose').classList.add('show');
 $('cno').onclick=()=>$('mclose').classList.remove('show');
 $('cyes').onclick=()=>{ $('mclose').classList.remove('show'); cmd('closeall','Close all'); };
-fields.forEach(f=>f.addEventListener('input',()=>{dirty=true;$('save').classList.add('show');}));
+fields.forEach(f=>f.addEventListener('input',()=>{dirty=true;f.dataset.touched='1';$('save').classList.add('show');}));
 $('save').onclick=async()=>{
   const o={v:Date.now()};
-  for(const f of fields){ if(f.type==='checkbox') o[f.dataset.k]=f.checked; else { const n=Number(f.value); if(f.value===''||isNaN(n)){ toast('Fill every number first'); f.focus(); return; } o[f.dataset.k]=n; } }
+  for(const f of fields){ if(f.dataset.loaded!=='1' && !f.dataset.touched) continue; if(f.type==='checkbox') o[f.dataset.k]=f.checked; else { if(f.value==='') continue; const n=Number(f.value); if(isNaN(n)) continue; o[f.dataset.k]=n; } }
   try{ const r=await fetch(url('/ctl/set'),{method:'PUT',body:JSON.stringify(o)}); if(r.ok){ dirty=false; $('save').classList.remove('show'); toast('Saved — bot updates in a few seconds'); } else toast('Could not save'); }
   catch(e){ toast('No internet'); }
 };
