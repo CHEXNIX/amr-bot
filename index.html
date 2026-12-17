@@ -136,6 +136,7 @@ select{width:130px;text-align:left}
   <label class="f"><span>Daily max loss % (0 = non-stop)</span><input type="number" step="0.5" min="0" data-k="dml"></label>
   <label class="f"><span>Big goal $</span><input type="number" step="100" min="0" data-k="goal"></label>
 </div>
+<button class="pause" style="width:100%;margin-top:14px" id="chkey">Change app key</button>
 <div class="foot">AMR Bot v5 · Demo trading carries no real money. Real trading can lose money.</div>
 </div>
 
@@ -160,7 +161,7 @@ select{width:130px;text-align:left}
 const DB='https://amr-bot-b8b58-default-rtdb.firebaseio.com/bots/';
 const $=i=>document.getElementById(i);
 let key='';
-try{ if(location.hash.length>10){ key=location.hash.slice(1); localStorage.setItem('amrkey',key); history.replaceState(null,'',location.pathname); } else key=localStorage.getItem('amrkey')||''; }catch(e){ key=location.hash.slice(1); }
+try{ if(location.hash.length>10 && location.hash!=='#reset'){ key=location.hash.slice(1); localStorage.setItem('amrkey',key); history.replaceState(null,'',location.pathname); } else key=localStorage.getItem('amrkey')||''; }catch(e){ key=location.hash.slice(1); }
 const url=p=>DB+encodeURIComponent(key)+p+'.json';
 let dirty=false, last=null;
 const fields=[...document.querySelectorAll('[data-k]')];
@@ -217,6 +218,8 @@ $('save').onclick=async()=>{
   catch(e){ toast('No internet'); }
 };
 $('keyok').onclick=()=>{ const v=$('keyin').value.trim(); if(v.length<10){ toast('Paste the full key'); return; } key=v; try{localStorage.setItem('amrkey',v);}catch(e){} $('msetup').classList.remove('show'); poll(); };
+$('chkey').onclick=()=>{ try{localStorage.removeItem('amrkey');}catch(e){} key=''; $('keyin').value=''; $('msetup').classList.add('show'); $('keyin').focus(); };
+if(location.hash==='#reset'){ try{localStorage.removeItem('amrkey');}catch(e){} key=''; }
 if(!key) $('msetup').classList.add('show');
 poll(); setInterval(poll,2000);
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) poll(); });
