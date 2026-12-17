@@ -162,7 +162,13 @@ const SCHEMA=[{"g": "Market", "k": "mkt", "t": "mkt", "l": "Market: Gold or Bitc
 const DB='https://amr-bot-b8b58-default-rtdb.firebaseio.com/bots/';
 const $=i=>document.getElementById(i);
 let key='';
-try{ if(location.hash.length>10 && location.hash!=='#reset'){ key=location.hash.slice(1); localStorage.setItem('amrkey',key); history.replaceState(null,'',location.pathname); } else key=localStorage.getItem('amrkey')||''; }catch(e){ key=location.hash.slice(1); }
+const ck=()=>{ const m=document.cookie.match(/(?:^|; )amrkey=([^;]+)/); return m?decodeURIComponent(m[1]):''; };
+const saveKey=v=>{ try{localStorage.setItem('amrkey',v);}catch(e){} document.cookie='amrkey='+encodeURIComponent(v)+'; max-age=315360000; path=/; SameSite=Lax; Secure'; };
+try{ key=localStorage.getItem('amrkey')||''; }catch(e){}
+if(!key) key=ck();
+if(location.hash.length>10 && location.hash!=='#reset'){ key=location.hash.slice(1); }
+if(key) saveKey(key);
+if(location.hash) history.replaceState(null,'',location.pathname);
 const url=p=>DB+encodeURIComponent(key)+p+'.json';
 let dirty=false, last=null;
 const fields=[...document.querySelectorAll('[data-k]')];
@@ -227,9 +233,8 @@ $('save').onclick=async()=>{
   try{ const r=await fetch(url('/ctl/set'),{method:'PUT',body:JSON.stringify(o)}); if(r.ok){ dirty=false; $('save').classList.remove('show'); toast('Saved — bot updates in a few seconds'); } else toast('Could not save'); }
   catch(e){ toast('No internet'); }
 };
-$('keyok').onclick=()=>{ const v=$('keyin').value.trim(); if(v.length<10){ toast('Paste the full key'); return; } key=v; try{localStorage.setItem('amrkey',v);}catch(e){} $('msetup').classList.remove('show'); poll(); };
-$('chkey').onclick=()=>{ try{localStorage.removeItem('amrkey');}catch(e){} key=''; $('keyin').value=''; $('msetup').classList.add('show'); $('keyin').focus(); };
-if(location.hash==='#reset'){ try{localStorage.removeItem('amrkey');}catch(e){} key=''; }
+$('keyok').onclick=()=>{ const v=$('keyin').value.trim(); if(v.length<10){ toast('Paste the full key'); return; } key=v; saveKey(v); $('msetup').classList.remove('show'); poll(); };
+$('chkey').onclick=()=>{ try{localStorage.removeItem('amrkey');}catch(e){} document.cookie='amrkey=; max-age=0; path=/'; key=''; $('keyin').value=''; $('msetup').classList.add('show'); $('keyin').focus(); };
 if(!key) $('msetup').classList.add('show');
 poll(); setInterval(poll,2000);
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) poll(); });
