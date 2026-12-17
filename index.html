@@ -78,6 +78,14 @@ select{width:130px;text-align:left}
   <div class="pill" id="conn"><span class="dot"></span><span id="connt">Offline</span></div>
 </header>
 
+<div class="card" id="hlcard">
+  <div class="row"><span class="lbl">Gold price now</span><span class="lbl" id="hlsym"></span></div>
+  <div class="big" id="pxnow" style="font-size:30px">—</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px 10px;font-size:14px;margin-top:8px" id="hlgrid">
+    <span class="mut">Timeframe</span><span class="mut" style="text-align:right">High</span><span class="mut" style="text-align:right">Low</span>
+  </div>
+</div>
+
 <div class="card hero">
   <div class="row"><span class="lbl">Balance</span><span class="lbl" id="sym">—</span></div>
   <div class="big" id="bal">$0.00</div>
@@ -186,6 +194,15 @@ function render(s){
   $('trend').textContent=ar(s.trH1||0)+' '+ar(s.trM15||0)+' '+ar(s.trTF||0);
   $('news').textContent=s.news||'—'; $('news').style.color=s.newsNear?'var(--red)':'var(--gold2)';
   $('spr').textContent=(s.spread!=null?s.spread+' pts':'—');
+  if(s.hl){
+    const px=Number(s.px||0); $('pxnow').textContent=px?px.toFixed(2):'—'; $('hlsym').textContent=s.sym||'';
+    let h='<span class="mut">Timeframe</span><span class="mut" style="text-align:right">High</span><span class="mut" style="text-align:right">Low</span>';
+    for(const [n,hi,lo] of s.hl){
+      const nh=px&&hi&&px>=hi-0.5, nl=px&&lo&&px<=lo+0.5;
+      h+='<span>'+n+'</span><b style="text-align:right;color:'+(nh?'var(--grn)':'var(--ink)')+'">'+Number(hi).toFixed(2)+'</b><b style="text-align:right;color:'+(nl?'var(--red)':'var(--ink)')+'">'+Number(lo).toFixed(2)+'</b>';
+    }
+    $('hlgrid').innerHTML=h;
+  }
   fill(s.cur);
 }
 async function poll(){
