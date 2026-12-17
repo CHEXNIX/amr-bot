@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AMR Bot</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="AMR Bot">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon.png">
+<link rel="manifest" href="manifest.json">
+<style>
+:root{--bg:#0a0a0a;--card:#151515;--card2:#1d1d1d;--line:#2a2a2a;--gold:#d4af37;--gold2:#f1d27a;--ink:#f2f2f2;--mut:#8d8d8d;--grn:#2ecc71;--red:#e74c3c}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,sans-serif;padding:env(safe-area-inset-top) 0 calc(env(safe-area-inset-bottom) + 80px)}
+.wrap{max-width:520px;margin:0 auto;padding:14px 16px}
+header{display:flex;align-items:center;justify-content:space-between;padding:6px 0 14px}
+.brand{font-size:24px;font-weight:700;letter-spacing:.3px;color:var(--gold)}
+.brand small{display:block;font-size:12px;color:var(--mut);font-weight:500;letter-spacing:0}
+.pill{font-size:13px;padding:6px 12px;border-radius:20px;background:var(--card2);color:var(--mut);display:flex;align-items:center;gap:6px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--mut)}
+.on .dot{background:var(--grn);box-shadow:0 0 8px var(--grn)} .on{color:var(--grn)}
+.off .dot{background:var(--red)} .off{color:var(--red)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:12px}
+.hero{background:linear-gradient(160deg,#1c1a12,#121212 60%);border-color:#3a3220}
+.lbl{font-size:13px;color:var(--mut)}
+.big{font-size:38px;font-weight:700;letter-spacing:-.5px;margin:2px 0}
+.pl{font-size:16px;font-weight:600}
+.up{color:var(--grn)} .dn{color:var(--red)}
+.bar{height:8px;background:#262626;border-radius:4px;margin-top:12px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#b8932a,var(--gold2));width:0;border-radius:4px;transition:width .6s}
+.row{display:flex;justify-content:space-between;align-items:center}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+.stat b{display:block;font-size:20px;margin-top:2px}
+.status{font-size:14px;color:var(--gold2);margin-top:10px}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+button{font:inherit;border:0;border-radius:14px;padding:16px;font-weight:700;font-size:16px;color:#fff;cursor:pointer;transition:transform .08s,opacity .2s}
+button:active{transform:scale(.97)}
+.run{background:#1f7a45} .run.act{background:var(--grn);box-shadow:0 0 0 2px #7ff0ad inset}
+.pause{background:#5a4510;color:var(--gold2)} .pause.act{background:var(--gold);color:#111}
+.close{background:#7a1f1f;width:100%;margin-bottom:12px}
+h2{font-size:15px;color:var(--gold);margin:20px 4px 8px;font-weight:600}
+.set{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:12px}
+.f{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line);gap:12px}
+.f:last-child{border-bottom:0}
+.f span{font-size:15px} .f em{display:block;font-style:normal;font-size:12px;color:var(--mut)}
+input[type=number],select{background:var(--card2);color:var(--ink);border:1px solid #333;border-radius:10px;padding:8px 10px;font:16px inherit;width:96px;text-align:right}
+select{width:130px;text-align:left}
+.sw{position:relative;width:52px;height:31px;flex:none}
+.sw input{opacity:0;width:0;height:0}
+.sw i{position:absolute;inset:0;background:#3a3a3a;border-radius:20px;transition:.2s}
+.sw i:before{content:"";position:absolute;width:27px;height:27px;left:2px;top:2px;background:#fff;border-radius:50%;transition:.2s}
+.sw input:checked+i{background:var(--gold)} .sw input:checked+i:before{transform:translateX(21px)}
+.save{position:fixed;left:16px;right:16px;bottom:calc(env(safe-area-inset-bottom) + 12px);max-width:488px;margin:0 auto;background:var(--gold);color:#111;display:none;box-shadow:0 8px 30px #000}
+.save.show{display:block}
+.pos{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.pos:last-child{border-bottom:0}
+.tag{font-size:12px;font-weight:700;padding:2px 8px;border-radius:6px;margin-right:6px}
+.tb{background:#123d25;color:var(--grn)} .ts{background:#4a1616;color:#ff8a7d}
+.mut{color:var(--mut);font-size:14px}
+.toast{position:fixed;top:calc(env(safe-area-inset-top) + 10px);left:50%;transform:translateX(-50%) translateY(-120px);background:#222;border:1px solid var(--gold);color:var(--ink);padding:10px 18px;border-radius:14px;font-size:14px;transition:transform .3s;z-index:9}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.modal{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center;z-index:8;padding:24px}
+.modal.show{display:flex}
+.modal .card{max-width:360px;width:100%;text-align:center}
+.setup input{width:100%;text-align:left;margin:10px 0}
+.foot{text-align:center;color:#555;font-size:12px;margin-top:20px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="brand">AMR Bot<small id="acct">Connecting…</small></div>
+  <div class="pill" id="conn"><span class="dot"></span><span id="connt">Offline</span></div>
+</header>
+
+<div class="card hero">
+  <div class="row"><span class="lbl">Balance</span><span class="lbl" id="sym">—</span></div>
+  <div class="big" id="bal">$0.00</div>
+  <div class="pl" id="day">Today $0.00</div>
+  <div class="bar"><i id="gbar"></i></div>
+  <div class="row" style="margin-top:6px"><span class="lbl" id="goalt">Goal —</span><span class="lbl" id="eq">Equity —</span></div>
+  <div class="status" id="st">Waiting for the bot…</div>
+</div>
+
+<div class="grid">
+  <div class="stat"><span class="lbl">Win rate</span><b id="wr">0%</b></div>
+  <div class="stat"><span class="lbl">Open trades</span><b id="op">0 / 0</b></div>
+  <div class="stat"><span class="lbl">Wins · Losses</span><b id="wl">0 · 0</b></div>
+  <div class="stat"><span class="lbl">Avg win · loss</span><b id="avg">$0 · $0</b></div>
+</div>
+
+<div class="btns">
+  <button class="run" id="brun">▶ RUN</button>
+  <button class="pause" id="bpause">❚❚ PAUSE</button>
+</div>
+<button class="close" id="bclose">✕ CLOSE ALL TRADES</button>
+
+<h2>Open trades</h2>
+<div class="card" id="pos"><div class="mut">No open trades</div></div>
+
+<h2>Market now</h2>
+<div class="card">
+  <div class="pos"><span class="mut">Trend H1 · M15 · bot</span><b id="trend">—</b></div>
+  <div class="pos"><span class="mut">Next news</span><b id="news" style="color:var(--gold2)">—</b></div>
+  <div class="pos"><span class="mut">Spread</span><b id="spr">—</b></div>
+</div>
+
+<h2>Market</h2>
+<div class="set">
+  <label class="f"><span>Market</span><select data-k="mkt" data-t="i"><option value="0">Gold</option><option value="1">Bitcoin</option></select></label>
+  <label class="f"><span>Gold lot size</span><input type="number" step="0.01" min="0.01" data-k="lotg"></label>
+  <label class="f"><span>Bitcoin lot size</span><input type="number" step="0.01" min="0.01" data-k="lotb"></label>
+  <label class="f"><span>Allow BUY</span><span class="sw"><input type="checkbox" data-k="buy"><i></i></span></label>
+  <label class="f"><span>Allow SELL</span><span class="sw"><input type="checkbox" data-k="sell"><i></i></span></label>
+  <label class="f"><span>News filter</span><span class="sw"><input type="checkbox" data-k="news"><i></i></span></label>
+</div>
+
+<h2>Trades</h2>
+<div class="set">
+  <label class="f"><span>Non-stop mode</span><span class="sw"><input type="checkbox" data-k="ns"><i></i></span></label>
+  <label class="f"><span>Max open trades</span><input type="number" step="1" min="1" data-k="maxopen"></label>
+  <label class="f"><span>Seconds between trades</span><input type="number" step="1" min="0" data-k="gap"></label>
+  <label class="f"><span>Max trades per day</span><input type="number" step="1" min="1" data-k="maxday"></label>
+</div>
+
+<h2>Profit and safety</h2>
+<div class="set">
+  <label class="f"><span>Close each trade at real profit $<em>After commission</em></span><input type="number" step="0.01" min="0" data-k="qp"></label>
+  <label class="f"><span>Close all when total profit $</span><input type="number" step="0.5" min="0" data-k="bp"></label>
+  <label class="f"><span>Close all when total loss $</span><input type="number" step="1" min="0" data-k="bl"></label>
+  <label class="f"><span>Daily max loss % (0 = non-stop)</span><input type="number" step="0.5" min="0" data-k="dml"></label>
+  <label class="f"><span>Big goal $</span><input type="number" step="100" min="0" data-k="goal"></label>
+</div>
+<div class="foot">AMR Bot v5 · Demo trading carries no real money. Real trading can lose money.</div>
+</div>
+
+<button class="save" id="save">Save settings to bot</button>
+<div class="toast" id="toast"></div>
+
+<div class="modal" id="mclose"><div class="card">
+  <h2 style="margin-top:0">Close all trades?</h2>
+  <p class="mut">Every open bot trade closes now and the bot pauses.</p>
+  <div class="btns"><button class="pause" id="cno">Cancel</button><button class="close" style="margin:0" id="cyes">Close all</button></div>
+</div></div>
+
+<div class="modal" id="msetup"><div class="card setup">
+  <h2 style="margin-top:0">Connect your bot</h2>
+  <p class="mut">Open the link Claude sent you, or paste your app key.</p>
+  <input type="text" id="keyin" placeholder="App key" autocomplete="off">
+  <button class="run" style="width:100%" id="keyok">Connect</button>
+</div></div>
+
+<script>
+{
+const DB='https://amr-bot-b8b58-default-rtdb.firebaseio.com/bots/';
+const $=i=>document.getElementById(i);
+let key='';
+try{ if(location.hash.length>10){ key=location.hash.slice(1); localStorage.setItem('amrkey',key); history.replaceState(null,'',location.pathname); } else key=localStorage.getItem('amrkey')||''; }catch(e){ key=location.hash.slice(1); }
+const url=p=>DB+encodeURIComponent(key)+p+'.json';
+let dirty=false, last=null;
+const fields=[...document.querySelectorAll('[data-k]')];
+const money=v=>(v<0?'-$':'$')+Math.abs(v).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),2200);}
+function fill(cur){ if(dirty||!cur) return; fields.forEach(f=>{const v=cur[f.dataset.k]; if(v===undefined) return; if(f.type==='checkbox') f.checked=!!v; else f.value=v;}); }
+function render(s){
+  last=s;
+  const age=Date.now()/1000-(s.ts||0), live=age<20;
+  $('conn').className='pill '+(live?'on':'off'); $('connt').textContent=live?'Live':'Bot offline';
+  $('acct').textContent=(s.demo?'Demo':'REAL')+' · '+(s.acct||'');
+  $('sym').textContent=s.sym||'';
+  $('bal').textContent=money(s.bal||0);
+  const d=s.day||0; $('day').className='pl '+(d>=0?'up':'dn'); $('day').textContent='Today '+(d>=0?'+':'')+money(d)+'  ('+(d>=0?'+':'')+(s.pct||0).toFixed(2)+'%)';
+  const goal=(s.cur&&s.cur.goal)||0, st=s.start||s.bal||0;
+  const gp=goal>st?Math.max(0,Math.min(100,(s.bal-st)/(goal-st)*100)):0;
+  $('gbar').style.width=gp+'%'; $('goalt').textContent=goal?('Goal '+money(goal).replace('.00','')+' · '+gp.toFixed(1)+'%'):'No goal set';
+  $('eq').textContent='Equity '+money(s.eq||0);
+  $('st').textContent=live?('● '+(s.st||'')+(s.algo?'':' — turn Algo Trading ON in MT5')):'● Mac or MT5 is off, bot not reachable';
+  $('wr').textContent=Math.round(s.wr||0)+'%';
+  $('op').textContent=(s.open||0)+' / '+(s.cap||0);
+  $('wl').textContent=(s.w||0)+' · '+(s.l||0);
+  $('avg').textContent='$'+(s.aw||0).toFixed(2)+' · $'+(s.al||0).toFixed(2);
+  $('brun').classList.toggle('act',!!s.run); $('bpause').classList.toggle('act',!s.run);
+  $('brun').textContent=s.run?'● RUNNING':'▶ RUN'; $('bpause').textContent=s.run?'❚❚ PAUSE':'● PAUSED';
+  const p=s.pos||[];
+  $('pos').innerHTML=p.length?p.map(x=>`<div class="pos"><span><span class="tag ${x.ty==='BUY'?'tb':'ts'}">${x.ty==='BUY'?'BUY':'SELL'}</span>${Number(x.lt).toFixed(2)} @ ${Number(x.op)}</span><b class="${x.pf>=0?'up':'dn'}">${x.pf>=0?'+':''}${money(Number(x.pf))}</b></div>`).join(''):'<div class="mut">No open trades</div>';
+  const ar=d=>d>0?'▲':d<0?'▼':'■';
+  $('trend').textContent=ar(s.trH1||0)+' '+ar(s.trM15||0)+' '+ar(s.trTF||0);
+  $('news').textContent=s.news||'—'; $('news').style.color=s.newsNear?'var(--red)':'var(--gold2)';
+  $('spr').textContent=(s.spread!=null?s.spread+' pts':'—');
+  fill(s.cur);
+}
+async function poll(){
+  if(!key) return;
+  try{ const r=await fetch(url('/status'),{cache:'no-store'}); if(r.ok){ const s=await r.json(); if(s) render(s); else { $('st').textContent='● Waiting for the bot to connect…'; } } }
+  catch(e){ $('conn').className='pill off'; $('connt').textContent='No internet'; }
+}
+async function cmd(a,label){
+  if(navigator.vibrate) navigator.vibrate(15);
+  try{ const r=await fetch(url('/ctl/cmd'),{method:'PUT',body:JSON.stringify({id:Date.now(),a})}); toast(r.ok?label+' sent':'Could not send'); setTimeout(poll,2500); }
+  catch(e){ toast('No internet'); }
+}
+$('brun').onclick=()=>cmd('run','Run');
+$('bpause').onclick=()=>cmd('pause','Pause');
+$('bclose').onclick=()=>$('mclose').classList.add('show');
+$('cno').onclick=()=>$('mclose').classList.remove('show');
+$('cyes').onclick=()=>{ $('mclose').classList.remove('show'); cmd('closeall','Close all'); };
+fields.forEach(f=>f.addEventListener('input',()=>{dirty=true;$('save').classList.add('show');}));
+$('save').onclick=async()=>{
+  const o={v:Date.now()};
+  for(const f of fields){ if(f.type==='checkbox') o[f.dataset.k]=f.checked; else { const n=Number(f.value); if(f.value===''||isNaN(n)){ toast('Fill every number first'); f.focus(); return; } o[f.dataset.k]=n; } }
+  try{ const r=await fetch(url('/ctl/set'),{method:'PUT',body:JSON.stringify(o)}); if(r.ok){ dirty=false; $('save').classList.remove('show'); toast('Saved — bot updates in a few seconds'); } else toast('Could not save'); }
+  catch(e){ toast('No internet'); }
+};
+$('keyok').onclick=()=>{ const v=$('keyin').value.trim(); if(v.length<10){ toast('Paste the full key'); return; } key=v; try{localStorage.setItem('amrkey',v);}catch(e){} $('msetup').classList.remove('show'); poll(); };
+if(!key) $('msetup').classList.add('show');
+poll(); setInterval(poll,2000);
+document.addEventListener('visibilitychange',()=>{ if(!document.hidden) poll(); });
+}
+</script>
+</body>
+</html>
