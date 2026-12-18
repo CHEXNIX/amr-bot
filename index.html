@@ -3,10 +3,10 @@
 <meta charset="utf-8"><title>AMR Bot</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="AMR Bot">
-<meta name="theme-color" content="#0a0a0a"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon.png"><link rel="manifest" href="manifest.json">
+<meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="AMR Bot">
+<meta name="theme-color" content="#f6f3ec"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon.png"><link rel="manifest" href="manifest.json">
 <style>
-:root{--bg:#0a0a0a;--card:#161616;--bd:#262626;--ink:#fff;--mut:#8e8e93;--g:#30d158;--r:#ff453a;--o:#ff9f0a}
+:root{--bg:#f6f3ec;--card:#fff;--bd:#e9e3d6;--ink:#0f1b33;--mut:#6b7280;--g:#0a9a6e;--r:#e0102a;--o:#c2410c;--navy:#0f1b33;--gold:#b8892b}
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
 html,body{background:var(--bg);color:var(--ink);font:16px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif}
 body{padding:env(safe-area-inset-top) 0 calc(env(safe-area-inset-bottom) + 86px)}
@@ -92,6 +92,46 @@ nav button.on{color:#fff}
 .modal input{width:100%;text-align:left;margin:12px 0;background:#f2f2f7;color:#000;border:1px solid #ddd;border-radius:12px;padding:12px;font:16px inherit}
 .empty{color:var(--mut);padding:14px 2px;font-size:15px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* ---- Ivory & Navy ---- */
+.white{background:var(--navy);color:#fff;box-shadow:0 10px 30px rgba(15,27,51,.18)}
+.white .lbl{color:rgba(255,255,255,.7)}
+.white .chip{background:rgba(255,255,255,.1)}
+#hero [style*="6e6e73"]{color:rgba(255,255,255,.72)!important}
+#sparkL{stroke:#d4af37}#sparkA{fill:rgba(212,175,55,.14)}
+.white .prog{background:rgba(255,255,255,.15)}.white .prog i{background:#d4af37}
+.modal .white{background:#fff;color:var(--ink);box-shadow:none}.modal .white .lbl{color:var(--mut)}
+.modal{background:rgba(15,27,51,.55)}
+.tile,.card,.fold,.cpos,.pill{box-shadow:0 1px 2px rgba(15,27,51,.04)}
+.ico{background:var(--navy);color:#fff}
+.b1{background:var(--navy);color:#fff}.b2{background:#fff;color:var(--ink);border:1px solid var(--bd)}.b1.on{box-shadow:0 0 0 2px #d4af37 inset}
+.tb{background:#dcfce7;color:#0a7a55}.ts{background:#fee2e2;color:#b91c1c}
+.search{color:var(--ink)}
+input[type=number],select{background:#f6f3ec;color:var(--ink);border:1px solid var(--bd)}
+.sw i{background:#d1d5db}
+.save{background:var(--navy);color:#fff;box-shadow:0 10px 30px rgba(15,27,51,.3)}
+nav{background:rgba(255,255,255,.95);border-top:1px solid var(--bd)}
+nav button.on{color:var(--navy);font-weight:700}
+.toast{background:var(--navy);color:#fff}
+#bclose2{border:1.5px solid var(--r)}
+/* ---- chart ---- */
+.ctf{gap:6px}.ctf button{background:#fff;color:var(--mut)}.ctf button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.cbox{position:relative;background:#fff;border:1px solid var(--bd);border-radius:22px;overflow:hidden;margin-bottom:12px}
+.cbox canvas{display:block;width:100%;height:420px;touch-action:none}
+.cbar{position:absolute;left:10px;right:74px;bottom:10px;display:flex;justify-content:space-between;align-items:center;pointer-events:none}
+.chint{background:rgba(15,27,51,.06);color:var(--mut);font-size:11px;padding:5px 10px;border-radius:11px}
+.cfull{position:absolute;right:76px;bottom:8px;width:32px;height:30px;border-radius:9px;background:rgba(15,27,51,.06);color:var(--ink);font-size:16px;display:flex;align-items:center;justify-content:center}
+.chead{display:none;justify-content:space-between;align-items:center;padding:14px 16px 6px;font-weight:800;font-size:17px}
+.chead button{background:none;font-size:26px;color:var(--ink);line-height:1}
+.cbox.full{position:fixed;inset:0;border-radius:0;border:0;margin:0;z-index:30;padding-top:env(safe-area-inset-top);display:flex;flex-direction:column}
+.cbox.full .chead{display:flex}.cbox.full canvas{flex:1;height:auto}
+.cinfo{display:none;background:#fff;border:1.5px solid var(--bd);border-radius:18px;padding:14px 16px;margin-bottom:12px}
+.cinfo.show{display:block;animation:fade .25s ease}
+.cinfo h3{font-size:16px;margin-bottom:8px}
+.cinfo .ir{display:flex;justify-content:space-between;font-size:14px;padding:5px 0}.cinfo .ir span{color:var(--mut);white-space:nowrap;margin-right:14px}.cinfo .ir b{text-align:right;font-variant-numeric:tabular-nums}
+.cbox.full + .cinfo.show{position:fixed;left:14px;right:14px;bottom:calc(env(safe-area-inset-bottom) + 18px);z-index:31;box-shadow:0 12px 30px rgba(15,27,51,.25)}
+.sig{background:#fff;border:1.5px solid var(--gold)}
+.sig .sr span:nth-child(2){color:var(--ink)}
+.cpos b{color:var(--ink)}
 </style></head><body>
 <div class="wrap">
 <header><div class="brand">AMR BOT<small id="acct">Connecting…</small></div><div class="pill" id="conn"><span class="dot"></span><span id="connt">Offline</span></div></header>
@@ -121,8 +161,9 @@ nav button.on{color:#fff}
 </section>
 
 <section class="page" id="p-chart">
-  <div class="ctf" id="ctf"><button data-m="5">5m</button><button data-m="15">15m</button><button data-m="30" class="on">30m</button><button data-m="60">1h</button><button data-m="240">4h</button></div>
-  <div class="cbox"><canvas id="cv"></canvas></div>
+  <div class="ctf" id="ctf"><button data-m="1">1m</button><button data-m="5">5m</button><button data-m="15">15m</button><button data-m="30" class="on">30m</button><button data-m="60">1h</button><button data-m="240">4h</button></div>
+  <div class="cbox" id="cbox"><div class="chead"><span id="chtitle">XAUUSD</span><button id="cclose" aria-label="Close full screen">×</button></div><canvas id="cv"></canvas><div class="cbar"><span class="chint">Pinch to zoom · drag to scroll · tap a box</span></div><button class="cfull" id="cfull" aria-label="Full screen">⛶</button></div>
+  <div class="cinfo" id="cinfo"></div>
   <div id="csig"></div>
   <div id="cpos"></div>
   <div class="empty" id="cmsg" style="text-align:center">Waiting for the chart…</div>
@@ -220,7 +261,7 @@ function render(s){
  $('conn').className='pill'+(live?' live':''); setT('connt',live?'Live · '+(s.sym||'').replace(/m$/,''):'Bot offline');
  setT('acct',(s.demo?'Demo':'REAL')+' · '+(s.acct||''));
  roll('bal',s.bal||0,money); spark(s.eq||s.bal||0);
- const d=s.day||0; setT('day',(d>=0?'▲ Today +':'▼ Today ')+money(d)+' · '+(d>=0?'+':'')+(s.pct||0).toFixed(1)+'%'); $('day').style.color=d>=0?'#1a9e45':'#d9302a';
+ window.lastSym=s.sym||window.lastSym; const d=s.day||0; setT('day',(d>=0?'▲ Today +':'▼ Today ')+money(d)+' · '+(d>=0?'+':'')+(s.pct||0).toFixed(1)+'%'); $('day').style.color=d>=0?'#4ade80':'#ff8a8a';
  const goal=(s.cur&&s.cur.goal)||0,st=s.start||s.bal||0,gp=goal>st?Math.max(0,Math.min(100,(s.bal-st)/(goal-st)*100)):0;
  setT('goalt',goal?'Goal '+money(goal).replace('.00',''):'No goal'); setT('goalp',gp.toFixed(1)+'%'); $('gbar').style.width=gp+'%';
  if(s.px){roll('px',Number(s.px),p2);roll('mpx',Number(s.px),p2);}
@@ -254,43 +295,86 @@ $('keyok').onclick=()=>{const v=$('keyin').value.trim();if(v.length<10){toast('P
 $('chkey').onclick=()=>{try{localStorage.removeItem('amrkey')}catch(e){} document.cookie='amrkey=; max-age=0; path=/'; key=''; $('keyin').value=''; $('msetup').classList.add('show');};
 if(!key)$('msetup').classList.add('show');
 // ---------- live chart (data sent by the bot: candles, zones, signal, open trades)
-let ctfM=30, cdata=null; try{ctfM=Number(localStorage.getItem('amrctf'))||30}catch(e){}
-const CK={sell:'#ff5c6c',buy:'#60a5fa',fvg:'#fbb024',sellF:'#5a1220',buyF:'#0f2a66',fvgF:'#5c3a06',up:'#1fd39a',dn:'#ff4d5e',gold:'#d4af37',stop:'#ff969e',tp:'#34d399'};
+let ctfM=30, cdata=null, vN=40, vOff=0, zRects=[], selZ=-1; try{ctfM=Number(localStorage.getItem('amrctf'))||30}catch(e){}
+const CK={sell:'#e0102a',buy:'#0b4fe0',fvg:'#ea6a0a',sellF:'rgba(224,16,42,.16)',buyF:'rgba(11,79,224,.14)',fvgF:'rgba(234,106,10,.17)',up:'#0a9a6e',dn:'#e0102a',gold:'#b8892b',stop:'#a50f22',tp:'#0a8a60',axis:'#6b7280',grid:'rgba(15,27,51,.05)'};
+const TFN={1:'1m',5:'5m',15:'15m',30:'30m',60:'1h',240:'4h'};
 const f2=v=>Number(v).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const ago=s=>{s=Math.max(0,Math.round(s/60));if(s<60)return s+' min ago';const hh=Math.floor(s/60);if(hh<48)return hh+' h '+(s%60)+' min ago';return Math.floor(hh/24)+' days ago';};
 function ctfMark(){document.querySelectorAll('#ctf button').forEach(b=>b.classList.toggle('on',Number(b.dataset.m)===ctfM));}
-document.querySelectorAll('#ctf button').forEach(b=>b.onclick=async()=>{vib();ctfM=Number(b.dataset.m);try{localStorage.setItem('amrctf',ctfM)}catch(e){} ctfMark();cdata=null;setT('cmsg','Loading '+b.textContent+'…');try{await fetch(url('/ctl/ctf'),{method:'PUT',body:String(ctfM)})}catch(e){} setTimeout(cpoll,1500);});
+document.querySelectorAll('#ctf button').forEach(b=>b.onclick=async()=>{vib();ctfM=Number(b.dataset.m);try{localStorage.setItem('amrctf',ctfM)}catch(e){} ctfMark();cdata=null;vOff=0;selZ=-1;$('cinfo').classList.remove('show');setT('cmsg','Loading '+b.textContent+'…');$('cmsg').style.display='';const cv=$('cv');cv.getContext('2d').clearRect(0,0,cv.width,cv.height);try{await fetch(url('/ctl/ctf'),{method:'PUT',body:String(ctfM)})}catch(e){} setTimeout(cpoll,1500);});
+function rr(x,X0,Y0,w,h,r){x.beginPath();x.moveTo(X0+r,Y0);x.arcTo(X0+w,Y0,X0+w,Y0+h,r);x.arcTo(X0+w,Y0+h,X0,Y0+h,r);x.arcTo(X0,Y0+h,X0,Y0,r);x.arcTo(X0,Y0,X0+w,Y0,r);x.closePath();}
+function pill(x,txt,col,X0,Y0,solid){x.font='bold 11px -apple-system,Arial';const w=x.measureText(txt).width+14;rr(x,X0,Y0,w,18,5);if(solid){x.fillStyle=col;x.fill();x.fillStyle='#fff';}else{x.fillStyle='#fff';x.fill();x.strokeStyle=col;x.lineWidth=1.2;x.stroke();x.fillStyle=col;}x.fillText(txt,X0+7,Y0+13);return w;}
 function cdraw(){const d=cdata,cv=$('cv');if(!d||!d.c||!d.c.length||!cv.clientWidth)return;
  const dpr=window.devicePixelRatio||1,W=cv.clientWidth,H=cv.clientHeight;if(cv.width!==Math.round(W*dpr)||cv.height!==Math.round(H*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);}
  const x=cv.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,W,H);
- const AX=62,R=W-AX,cs=d.c,N=cs.length,zs=d.z||[],ps=d.pos||[];
+ const all=d.c,AX=66,R=W-AX,TOP=14,BOT=46,zs=d.z||[],ps=d.pos||[];
+ vN=Math.max(15,Math.min(all.length,Math.round(vN)));vOff=Math.max(0,Math.min(all.length-vN,Math.round(vOff)));
+ const cs=all.slice(all.length-vN-vOff,all.length-vOff),N=cs.length;
  let mn=Infinity,mx=-Infinity;cs.forEach(k=>{if(k[3]<mn)mn=k[3];if(k[2]>mx)mx=k[2];});
- const rng0=Math.max(mx-mn,1);zs.forEach(z=>{if(z[1]>mn-rng0*.6&&z[2]<mx+rng0*.6){if(z[1]<mn)mn=z[1];if(z[2]>mx)mx=z[2];}});
- if(d.sig&&d.sig[1]>mn-rng0*.5&&d.sig[1]<mx+rng0*.5){mn=Math.min(mn,d.sig[1]);mx=Math.max(mx,d.sig[1]);}
- const pad=(mx-mn)*.08||1;mn-=pad;mx+=pad;
- const Y=v=>12+(mx-v)/(mx-mn)*(H-24),X=i=>10+(i+.5)*(R-64)/N,bw=Math.max(2,Math.min(7,(R-64)/N*.62));
+ const rng0=Math.max(mx-mn,1e-6);zs.forEach(z=>{if(z[1]>mn-rng0*1.0&&z[2]<mx+rng0*1.0){mn=Math.min(mn,z[1]);mx=Math.max(mx,z[2]);}});
+ const pad=(mx-mn)*.07||1;mn-=pad;mx+=pad;
+ const Y=v=>TOP+(mx-v)/(mx-mn)*(H-TOP-BOT),slot=(R-70)/N,X=i=>8+(i+.5)*slot,bw=Math.max(2,Math.min(12,slot*.66));
  const raw=(mx-mn)/7,mag=Math.pow(10,Math.floor(Math.log10(raw))),step=[1,2,2.5,5,10].map(m=>m*mag).find(v=>v>=raw)||raw;
- x.font='10px -apple-system,Arial';x.fillStyle='#8e8e93';for(let v=Math.ceil(mn/step)*step;v<mx;v+=step)x.fillText(f2(v),R+8,Y(v)+3);
- zs.forEach(z=>{const kind=z[0],sell=kind===0||kind===2,fv=kind>=2,col=fv?CK.fvg:sell?CK.sell:CK.buy,fil=fv?CK.fvgF:sell?CK.sellF:CK.buyF;
-  if(z[2]<mn||z[1]>mx)return;let y0=Y(z[2]),y1=Y(z[1]);if(y1-y0<14){const m=(y0+y1)/2;y0=m-7;y1=m+7;}
-  let i0=cs.findIndex(k=>k[0]>=z[4]);if(i0<0)i0=N-1;const x0=Math.max(0,X(i0)-bw);
-  x.fillStyle=fil;x.fillRect(x0,y0,R-x0,y1-y0);x.fillStyle=col;x.fillRect(x0,y0,R-x0,2);x.fillRect(x0,y1-2,R-x0,2);
-  const name=(sell?'SELL ':'BUY ')+z[3];x.font='bold 10px -apple-system,Arial';const w=x.measureText(name).width+13,ty=y0+(y1-y0-16)/2;
-  x.fillStyle='#15181f';x.fillRect(R-w-3,ty,w,16);x.fillStyle=col;x.fillRect(R-w-3,ty,3,16);x.fillText(name,R-w+5,ty+12);});
- ps.forEach(p=>{const col=p[0]?CK.buy:CK.sell;if(p[3]>mn&&p[3]<mx){x.strokeStyle=col;x.lineWidth=1.5;x.beginPath();x.moveTo(0,Y(p[3]));x.lineTo(R,Y(p[3]));x.stroke();}
-  if(p[5]>mn&&p[5]<mx){x.strokeStyle=CK.stop;x.lineWidth=1;x.setLineDash([5,4]);x.beginPath();x.moveTo(0,Y(p[5]));x.lineTo(R,Y(p[5]));x.stroke();x.setLineDash([]);}});
- cs.forEach((k,i)=>{const up=k[4]>=k[1];x.strokeStyle=x.fillStyle=up?CK.up:CK.dn;x.lineWidth=1;x.beginPath();x.moveTo(X(i),Y(k[2]));x.lineTo(X(i),Y(k[3]));x.stroke();x.fillRect(X(i)-bw/2,Y(Math.max(k[1],k[4])),bw,Math.max(1.5,Math.abs(Y(k[1])-Y(k[4]))));});
- const px=d.px||cs[N-1][4],ly=Y(px);x.fillStyle=CK.gold;x.fillRect(R,ly-8,AX,16);x.fillStyle='#000';x.font='bold 10px -apple-system,Arial';x.fillText(f2(px),R+8,ly+3.5);
+ const pyNow=vOff===0?Y(d.px||cs[N-1][4]):-99;x.font='11px -apple-system,Arial';for(let v=Math.ceil(mn/step)*step;v<mx;v+=step){const y=Y(v);x.strokeStyle=CK.grid;x.lineWidth=1;x.beginPath();x.moveTo(0,y);x.lineTo(R,y);x.stroke();if(Math.abs(y-pyNow)>13){x.fillStyle=CK.axis;x.fillText(f2(v),R+8,y+4);}}
+ x.strokeStyle='rgba(15,27,51,.1)';x.beginPath();x.moveTo(R+.5,0);x.lineTo(R+.5,H);x.stroke();
+ // zones: thick boxes, frame, tag outside the box
+ zRects=[];const tags=[];
+ zs.forEach((z,zi)=>{const kind=z[0],sell=kind===0||kind===2,fv=kind>=2,col=fv?CK.fvg:sell?CK.sell:CK.buy,fil=fv?CK.fvgF:sell?CK.sellF:CK.buyF;
+  if(z[2]<mn||z[1]>mx)return;let y0=Y(z[2]),y1=Y(z[1]);if(y1-y0<22){const m=(y0+y1)/2;y0=m-11;y1=m+11;}
+  let i0=cs.findIndex(k=>k[0]>=z[4]);if(i0<0)i0=(z[4]<cs[0][0])?0:N-1;const x0=Math.max(0,X(i0)-bw);
+  x.fillStyle=fil;x.fillRect(x0,y0,R-x0,y1-y0);x.strokeStyle=col;x.lineWidth=selZ===zi?3:2;x.strokeRect(x0+1,y0+1,R-x0-2,y1-y0-2);
+  zRects.push({x0,y0:y0-20,x1:R,y1:y1+20,zi});tags.push({txt:(sell?'SELL ':'BUY ')+z[3],col,y:sell?y0-21:y1+3});});
+ // open trades: entry line + label, stop line + label
+ const lab=[];
+ ps.forEach(p=>{const col=p[0]?CK.buy:CK.sell;if(p[3]>mn&&p[3]<mx){x.strokeStyle=col;x.lineWidth=1.6;x.beginPath();x.moveTo(0,Y(p[3]));x.lineTo(R,Y(p[3]));x.stroke();lab.push({txt:(p[0]?'BUY ':'SELL ')+Number(p[2]).toFixed(2)+' · '+f2(p[3])+' · '+(p[4]>=0?'+':'−')+'$'+Math.abs(p[4]).toFixed(2),col,y:Y(p[3])-9,solid:true});}
+  if(p[5]>0&&p[5]>mn&&p[5]<mx){const safe=p[0]?p[5]>=p[3]:p[5]<=p[3],sc=safe?CK.tp:CK.stop;x.strokeStyle=sc;x.lineWidth=1.2;x.setLineDash([6,4]);x.beginPath();x.moveTo(0,Y(p[5]));x.lineTo(R,Y(p[5]));x.stroke();x.setLineDash([]);lab.push({txt:(safe?'SAFE STOP ':'STOP ')+f2(p[5]),col:sc,y:Y(p[5])-9,solid:false});}});
+ // candles
+ cs.forEach((k,i)=>{const up=k[4]>=k[1];x.strokeStyle=x.fillStyle=up?CK.up:CK.dn;x.lineWidth=1.2;x.beginPath();x.moveTo(X(i),Y(k[2]));x.lineTo(X(i),Y(k[3]));x.stroke();x.fillRect(X(i)-bw/2,Y(Math.max(k[1],k[4])),bw,Math.max(1.5,Math.abs(Y(k[1])-Y(k[4]))));});
+ // tags on top, never on the price numbers
+ let lastY=-99;tags.sort((a,b)=>a.y-b.y).forEach(t=>{let y=Math.max(t.y,lastY+20);y=Math.min(y,H-BOT-4);x.font='bold 11px -apple-system,Arial';const w=x.measureText(t.txt).width+14;pill(x,t.txt,t.col,R-w-6,y,true);lastY=y;});
+ lastY=-99;lab.sort((a,b)=>a.y-b.y).forEach(t=>{const y=Math.max(t.y,lastY+20);pill(x,t.txt,t.col,6,y,t.solid);lastY=y;});
+ // live price
+ if(vOff===0){const px=d.px||cs[N-1][4],ly=Y(px);x.strokeStyle='rgba(15,27,51,.35)';x.setLineDash([2,3]);x.beginPath();x.moveTo(X(N-1),ly);x.lineTo(R,ly);x.stroke();x.setLineDash([]);x.fillStyle=CK.gold;x.fillRect(R,ly-9,AX,18);x.fillStyle='#fff';x.font='bold 11px -apple-system,Arial';x.fillText(f2(px),R+7,ly+4);}
+ else{x.fillStyle='rgba(15,27,51,.75)';rr(x,R-118,TOP,110,22,11);x.fill();x.fillStyle='#fff';x.font='bold 11px -apple-system,Arial';x.fillText('⟳ Back to now',R-104,TOP+15);}
 }
-function crender(d){cdata=d;const old=!d||!d.ts||(Date.now()/1000-d.ts>40);
+function zinfo(zi){const d=cdata,z=d&&d.z&&d.z[zi];const el=$('cinfo');if(!z){el.classList.remove('show');return;}
+ const sell=z[0]===0||z[0]===2,fv=z[0]>=2,col=fv?CK.fvg:sell?CK.sell:CK.buy,px=d.px||d.c[d.c.length-1][4];
+ const dist=sell?z[1]-px:px-z[2],inside=px>=z[1]&&px<=z[2],last=d.c[d.c.length-1][0];
+ el.style.borderColor=col;el.innerHTML='<h3 style="color:'+col+'">'+(sell?'SELL ZONE':'BUY ZONE')+' · '+esc(z[3])+(fv?' (gap)':'')+'</h3>'
+ +'<div class="ir"><span>From</span><b>'+f2(z[1])+' – '+f2(z[2])+'</b></div>'
+ +'<div class="ir"><span>Price now</span><b>'+(inside?'inside the zone':'$'+f2(Math.abs(dist))+(sell?' below it':' above it'))+'</b></div>'
+ +'<div class="ir"><span>Formed</span><b>'+ago(last-z[4])+'</b></div>'
+ +'<div class="ir"><span>Bot plan</span><b>'+(sell?'sell if price rises into it and a 5-min candle closes red':'buy if price drops into it and a 5-min candle closes green')+'</b></div>';
+ el.classList.add('show');}
+// touch: pinch to zoom, drag to scroll, tap a box
+(function(){const cv=$('cv');let t0=null;
+ const slotW=()=>((cv.clientWidth-66-70)/Math.max(1,vN));
+ cv.addEventListener('touchstart',e=>{const t=e.touches;if(t.length===2){t0={pinch:true,d:Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY),n:vN};}else if(t.length===1){t0={x:t[0].clientX,y:t[0].clientY,off:vOff,time:Date.now(),moved:false};}},{passive:true});
+ cv.addEventListener('touchmove',e=>{if(!t0||!cdata)return;e.preventDefault();const t=e.touches;
+  if(t0.pinch&&t.length===2){const dd=Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);vN=t0.n*t0.d/Math.max(20,dd);cdraw();}
+  else if(!t0.pinch&&t.length===1){const dx=t[0].clientX-t0.x;if(Math.abs(dx)>6)t0.moved=true;vOff=t0.off+dx/slotW();cdraw();}},{passive:false});
+ cv.addEventListener('touchend',e=>{if(t0&&!t0.pinch&&!t0.moved&&Date.now()-t0.time<400)tap(t0.x,t0.y);if(e.touches.length===0)t0=null;});
+ cv.addEventListener('wheel',e=>{if(!cdata)return;e.preventDefault();vN*=e.deltaY>0?1.12:0.89;cdraw();},{passive:false});
+ cv.addEventListener('click',e=>{if(!('ontouchstart' in window))tap(e.clientX,e.clientY);});
+ function tap(cx,cy){const r=cv.getBoundingClientRect(),X0=cx-r.left,Y0=cy-r.top;
+  if(vOff>0&&X0>cv.clientWidth-66-120&&X0<cv.clientWidth-66&&Y0<40){vOff=0;cdraw();return;}
+  const hit=zRects.filter(z=>X0>=z.x0&&X0<=z.x1&&Y0>=z.y0&&Y0<=z.y1).sort((a,b)=>(a.y1-a.y0)-(b.y1-b.y0))[0];
+  selZ=hit?hit.zi:-1;cdraw();if(hit){vib();zinfo(hit.zi);}else $('cinfo').classList.remove('show');}
+ $('cfull').onclick=()=>{vib();$('cbox').classList.add('full');setTimeout(cdraw,30);};
+ $('cclose').onclick=()=>{vib();$('cbox').classList.remove('full');setTimeout(cdraw,30);};
+})();
+function crender(d){const old=!d||!d.ts||(Date.now()/1000-d.ts>40);
  if(!d||!d.c){setT('cmsg','Waiting for the chart… It needs AMR Bot v8.09 or newer running in MT5.');$('cmsg').style.display='';return;}
- $('cmsg').style.display=old?'':'none';if(old)setT('cmsg','Chart is not updating. Check that MT5 and the bot are running.');
- cdraw();
- const s=d.sig;if(s){const sell=s[0]<0,col=sell?CK.sell:CK.buy;
-  setH('csig','<div class="sig"><div class="bar" style="background:'+col+'"></div><div class="cap"><span>SIGNAL</span><span>ENTRY</span></div><div class="big"><span style="color:'+col+'">'+(sell?'SELL':'BUY')+'</span><span style="color:'+CK.gold+'">'+f2(s[1])+'</span></div><div class="sr"><span style="color:'+CK.stop+'">STOP</span><span>'+f2(s[2])+'</span><span style="color:'+CK.stop+'">−$'+Math.round(s[4])+'</span></div><div class="sr"><span style="color:'+CK.tp+'">TARGET</span><span>'+f2(s[3])+'</span><span style="color:'+CK.tp+'">+$'+Math.round(s[5])+'</span></div></div>');}
+ cdata=d;$('cmsg').style.display=old?'':'none';if(old)setT('cmsg','Chart is not updating. Check that MT5 and the bot are running.');
+ setT('chtitle',(window.lastSym||'XAUUSD').replace(/m$/,'')+' · '+(TFN[d.tf]||''));
+ cdraw();if(selZ>=0)zinfo(selZ);
+ const s=d.sig;if(s){const sell=s[0]<0,col=sell?CK.sell:CK.buy,rk=Number(s[4]),gn=Number(s[5]);
+  setH('csig','<div class="sig"><div class="bar" style="background:'+col+'"></div><div class="cap"><span>SIGNAL</span><span>ENTRY</span></div><div class="big"><span style="color:'+col+'">'+(sell?'SELL':'BUY')+'</span><span style="color:'+CK.gold+'">'+f2(s[1])+'</span></div><div class="sr"><span style="color:'+CK.stop+'">STOP</span><span>'+f2(s[2])+'</span><span style="color:'+CK.stop+'">−$'+(rk>=10?Math.round(rk):rk.toFixed(2))+'</span></div><div class="sr"><span style="color:'+CK.tp+'">SAFE AT</span><span>'+f2(s[3])+'</span><span style="color:'+CK.tp+'">+$'+gn.toFixed(2)+' then runs</span></div></div>');}
  else setH('csig','<div class="cpos"><span>Signal</span><b>No signal right now</b></div>');
- const ps=d.pos||[];setH('cpos',ps.length?ps.map(p=>'<div class="cpos"><span>Open <b>'+(p[0]?'BUY':'SELL')+' ×'+p[1]+'</b> · avg <b>'+f2(p[3])+'</b></span><b class="'+(p[4]>=0?'g':'r')+'">'+(p[4]>=0?'+':'−')+'$'+Math.abs(p[4]).toFixed(2)+'</b></div>').join(''):'<div class="cpos"><span>Open trades</span><b>None</b></div>');
+ const ps=d.pos||[];setH('cpos',ps.length?ps.map(p=>'<div class="cpos"><span>Open <b>'+(p[0]?'BUY':'SELL')+' ×'+p[1]+'</b> · '+Number(p[2]).toFixed(2)+' lots · avg <b>'+f2(p[3])+'</b></span><b class="'+(p[4]>=0?'g':'r')+'">'+(p[4]>=0?'+':'−')+'$'+Math.abs(p[4]).toFixed(2)+'</b></div>').join(''):'<div class="cpos"><span>Open trades</span><b>None</b></div>');
 }
-async function cpoll(){if(!key||document.hidden||!$('p-chart').classList.contains('on'))return;try{const r=await fetch(url('/chart'),{cache:'no-store'});if(r.ok){const d=await r.json();if(d&&d.tf&&Number(d.tf)!==ctfM){fetch(url('/ctl/ctf'),{method:'PUT',body:String(ctfM)}).catch(()=>{});if(!cdata)return;} crender(d&&Number(d.tf)===ctfM?d:cdata);}}catch(e){}}
+async function cpoll(){if(!key||document.hidden||!$('p-chart').classList.contains('on'))return;try{const r=await fetch(url('/chart'),{cache:'no-store'});if(r.ok){const d=await r.json();if(d&&d.tf&&Number(d.tf)!==ctfM){fetch(url('/ctl/ctf'),{method:'PUT',body:String(ctfM)}).catch(()=>{});if(!cdata)return;crender(cdata);return;} crender(d);}}catch(e){}}
+window.amrChart={get z(){return zRects},get d(){return cdata},redraw:()=>cdraw(),set n(v){vN=v}};
 ctfMark(); setInterval(cpoll,3000); addEventListener('resize',cdraw);
 document.querySelector('nav button[data-p="chart"]').addEventListener('click',()=>setTimeout(cpoll,60));
 poll(); setInterval(poll,2000); document.addEventListener('visibilitychange',()=>{if(!document.hidden)poll();});
