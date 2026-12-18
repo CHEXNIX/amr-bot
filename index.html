@@ -69,10 +69,18 @@ select{width:130px;text-align:left}
 @keyframes up{from{transform:translateY(20px);opacity:0}to{transform:none;opacity:1}}
 .page{display:none}.page.on{display:block;animation:fade .35s ease}
 @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-nav{position:fixed;left:0;right:0;bottom:0;background:rgba(10,10,10,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--bd);display:grid;grid-template-columns:repeat(4,1fr);padding:10px 0 calc(env(safe-area-inset-bottom) + 10px);z-index:6}
+nav{position:fixed;left:0;right:0;bottom:0;background:rgba(10,10,10,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--bd);display:grid;grid-template-columns:repeat(5,1fr);padding:10px 0 calc(env(safe-area-inset-bottom) + 10px);z-index:6}
 nav button{background:none;color:var(--mut);font-size:11px;display:flex;flex-direction:column;align-items:center;gap:3px}
 nav button i{font-style:normal;font-size:21px;line-height:1}
 nav button.on{color:#fff}
+.ctf{display:flex;gap:8px;margin-bottom:10px}.ctf button{flex:1;padding:9px 0;border-radius:12px;background:var(--card);border:1px solid var(--bd);font-size:13px;color:var(--mut);font-weight:600}.ctf button.on{background:#d4af37;color:#000;border-color:#d4af37}
+.cbox{background:#111;border:1px solid var(--bd);border-radius:22px;overflow:hidden;margin-bottom:12px}.cbox canvas{display:block;width:100%;height:380px}
+.sig{background:#141414;border:1.5px solid #d4af37;border-radius:22px;padding:16px 16px 12px;position:relative;overflow:hidden;margin-bottom:12px}
+.sig .bar{position:absolute;left:0;right:0;top:0;height:5px}
+.sig .cap{font-size:10px;letter-spacing:3px;color:var(--mut);font-weight:700;display:flex;justify-content:space-between}
+.sig .big{display:flex;justify-content:space-between;font-size:30px;font-weight:800;margin:4px 0 8px;font-variant-numeric:tabular-nums}
+.sig .sr{display:flex;justify-content:space-between;font-size:14px;font-weight:700;padding:8px 0;border-top:1px solid var(--bd);font-variant-numeric:tabular-nums}.sig .sr span:nth-child(2){color:#fff;font-weight:600}
+.cpos{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:13px 16px;display:flex;justify-content:space-between;font-size:14px;color:var(--mut);margin-bottom:10px}.cpos b{color:#fff}.cpos b.g{color:var(--g)}.cpos b.r{color:var(--r)}
 .toast{position:fixed;top:calc(env(safe-area-inset-top) + 10px);left:50%;transform:translate(-50%,-140px);background:#fff;color:#000;font-weight:700;padding:11px 18px;border-radius:14px;font-size:14px;transition:transform .35s cubic-bezier(.2,.9,.3,1.2);z-index:9;white-space:nowrap}
 .toast.show{transform:translate(-50%,0)}
 .flashG{animation:fg .9s ease}.flashR{animation:fr .9s ease}
@@ -112,6 +120,14 @@ nav button.on{color:#fff}
   <div class="btns"><button class="b b1" id="brun">▶ RUN</button><button class="b b2" id="bpause">❚❚ PAUSE</button><button class="b b3" id="bclose">✕ CLOSE</button></div>
 </section>
 
+<section class="page" id="p-chart">
+  <div class="ctf" id="ctf"><button data-m="5">5m</button><button data-m="15">15m</button><button data-m="30" class="on">30m</button><button data-m="60">1h</button><button data-m="240">4h</button></div>
+  <div class="cbox"><canvas id="cv"></canvas></div>
+  <div id="csig"></div>
+  <div id="cpos"></div>
+  <div class="empty" id="cmsg" style="text-align:center">Waiting for the chart…</div>
+</section>
+
 <section class="page" id="p-market">
   <h1>Market</h1>
   <div class="white"><div class="lbl" id="msym">Gold now</div><div class="big" id="mpx">—</div><div class="g" style="font-size:14px;font-weight:600" id="mchg"></div></div>
@@ -141,7 +157,7 @@ nav button.on{color:#fff}
 </div>
 
 <button class="b save" id="save">Save to bot</button>
-<nav id="nav"><button class="on" data-p="home"><i>⌂</i>Home</button><button data-p="market"><i>◫</i>Market</button><button data-p="trades"><i>⇄</i>Trades</button><button data-p="settings"><i>⚙</i>Settings</button></nav>
+<nav id="nav"><button class="on" data-p="home"><i>⌂</i>Home</button><button data-p="chart"><i>▟</i>Chart</button><button data-p="market"><i>◫</i>Market</button><button data-p="trades"><i>⇄</i>Trades</button><button data-p="settings"><i>⚙</i>Settings</button></nav>
 <div class="toast" id="toast"></div>
 
 <div class="modal" id="mclose"><div class="white"><h2 style="font-size:20px">Close all trades?</h2><p class="lbl" style="margin:8px 0 14px">Every open bot trade closes now and the bot pauses.</p>
@@ -237,6 +253,46 @@ $('save').onclick=async()=>{vib();const o={v:Date.now()};for(const f of fields){
 $('keyok').onclick=()=>{const v=$('keyin').value.trim();if(v.length<10){toast('Paste the full key');return;}key=v;saveKey(v);$('msetup').classList.remove('show');poll();};
 $('chkey').onclick=()=>{try{localStorage.removeItem('amrkey')}catch(e){} document.cookie='amrkey=; max-age=0; path=/'; key=''; $('keyin').value=''; $('msetup').classList.add('show');};
 if(!key)$('msetup').classList.add('show');
+// ---------- live chart (data sent by the bot: candles, zones, signal, open trades)
+let ctfM=30, cdata=null; try{ctfM=Number(localStorage.getItem('amrctf'))||30}catch(e){}
+const CK={sell:'#ff5c6c',buy:'#60a5fa',fvg:'#fbb024',sellF:'#5a1220',buyF:'#0f2a66',fvgF:'#5c3a06',up:'#1fd39a',dn:'#ff4d5e',gold:'#d4af37',stop:'#ff969e',tp:'#34d399'};
+const f2=v=>Number(v).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+function ctfMark(){document.querySelectorAll('#ctf button').forEach(b=>b.classList.toggle('on',Number(b.dataset.m)===ctfM));}
+document.querySelectorAll('#ctf button').forEach(b=>b.onclick=async()=>{vib();ctfM=Number(b.dataset.m);try{localStorage.setItem('amrctf',ctfM)}catch(e){} ctfMark();cdata=null;setT('cmsg','Loading '+b.textContent+'…');try{await fetch(url('/ctl/ctf'),{method:'PUT',body:String(ctfM)})}catch(e){} setTimeout(cpoll,1500);});
+function cdraw(){const d=cdata,cv=$('cv');if(!d||!d.c||!d.c.length||!cv.clientWidth)return;
+ const dpr=window.devicePixelRatio||1,W=cv.clientWidth,H=cv.clientHeight;if(cv.width!==Math.round(W*dpr)||cv.height!==Math.round(H*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);}
+ const x=cv.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,W,H);
+ const AX=62,R=W-AX,cs=d.c,N=cs.length,zs=d.z||[],ps=d.pos||[];
+ let mn=Infinity,mx=-Infinity;cs.forEach(k=>{if(k[3]<mn)mn=k[3];if(k[2]>mx)mx=k[2];});
+ const rng0=Math.max(mx-mn,1);zs.forEach(z=>{if(z[1]>mn-rng0*.6&&z[2]<mx+rng0*.6){if(z[1]<mn)mn=z[1];if(z[2]>mx)mx=z[2];}});
+ if(d.sig&&d.sig[1]>mn-rng0*.5&&d.sig[1]<mx+rng0*.5){mn=Math.min(mn,d.sig[1]);mx=Math.max(mx,d.sig[1]);}
+ const pad=(mx-mn)*.08||1;mn-=pad;mx+=pad;
+ const Y=v=>12+(mx-v)/(mx-mn)*(H-24),X=i=>10+(i+.5)*(R-64)/N,bw=Math.max(2,Math.min(7,(R-64)/N*.62));
+ const raw=(mx-mn)/7,mag=Math.pow(10,Math.floor(Math.log10(raw))),step=[1,2,2.5,5,10].map(m=>m*mag).find(v=>v>=raw)||raw;
+ x.font='10px -apple-system,Arial';x.fillStyle='#8e8e93';for(let v=Math.ceil(mn/step)*step;v<mx;v+=step)x.fillText(f2(v),R+8,Y(v)+3);
+ zs.forEach(z=>{const kind=z[0],sell=kind===0||kind===2,fv=kind>=2,col=fv?CK.fvg:sell?CK.sell:CK.buy,fil=fv?CK.fvgF:sell?CK.sellF:CK.buyF;
+  if(z[2]<mn||z[1]>mx)return;let y0=Y(z[2]),y1=Y(z[1]);if(y1-y0<14){const m=(y0+y1)/2;y0=m-7;y1=m+7;}
+  let i0=cs.findIndex(k=>k[0]>=z[4]);if(i0<0)i0=N-1;const x0=Math.max(0,X(i0)-bw);
+  x.fillStyle=fil;x.fillRect(x0,y0,R-x0,y1-y0);x.fillStyle=col;x.fillRect(x0,y0,R-x0,2);x.fillRect(x0,y1-2,R-x0,2);
+  const name=(sell?'SELL ':'BUY ')+z[3];x.font='bold 10px -apple-system,Arial';const w=x.measureText(name).width+13,ty=y0+(y1-y0-16)/2;
+  x.fillStyle='#15181f';x.fillRect(R-w-3,ty,w,16);x.fillStyle=col;x.fillRect(R-w-3,ty,3,16);x.fillText(name,R-w+5,ty+12);});
+ ps.forEach(p=>{const col=p[0]?CK.buy:CK.sell;if(p[3]>mn&&p[3]<mx){x.strokeStyle=col;x.lineWidth=1.5;x.beginPath();x.moveTo(0,Y(p[3]));x.lineTo(R,Y(p[3]));x.stroke();}
+  if(p[5]>mn&&p[5]<mx){x.strokeStyle=CK.stop;x.lineWidth=1;x.setLineDash([5,4]);x.beginPath();x.moveTo(0,Y(p[5]));x.lineTo(R,Y(p[5]));x.stroke();x.setLineDash([]);}});
+ cs.forEach((k,i)=>{const up=k[4]>=k[1];x.strokeStyle=x.fillStyle=up?CK.up:CK.dn;x.lineWidth=1;x.beginPath();x.moveTo(X(i),Y(k[2]));x.lineTo(X(i),Y(k[3]));x.stroke();x.fillRect(X(i)-bw/2,Y(Math.max(k[1],k[4])),bw,Math.max(1.5,Math.abs(Y(k[1])-Y(k[4]))));});
+ const px=d.px||cs[N-1][4],ly=Y(px);x.fillStyle=CK.gold;x.fillRect(R,ly-8,AX,16);x.fillStyle='#000';x.font='bold 10px -apple-system,Arial';x.fillText(f2(px),R+8,ly+3.5);
+}
+function crender(d){cdata=d;const old=!d||!d.ts||(Date.now()/1000-d.ts>40);
+ if(!d||!d.c){setT('cmsg','Waiting for the chart… It needs AMR Bot v8.09 or newer running in MT5.');$('cmsg').style.display='';return;}
+ $('cmsg').style.display=old?'':'none';if(old)setT('cmsg','Chart is not updating. Check that MT5 and the bot are running.');
+ cdraw();
+ const s=d.sig;if(s){const sell=s[0]<0,col=sell?CK.sell:CK.buy;
+  setH('csig','<div class="sig"><div class="bar" style="background:'+col+'"></div><div class="cap"><span>SIGNAL</span><span>ENTRY</span></div><div class="big"><span style="color:'+col+'">'+(sell?'SELL':'BUY')+'</span><span style="color:'+CK.gold+'">'+f2(s[1])+'</span></div><div class="sr"><span style="color:'+CK.stop+'">STOP</span><span>'+f2(s[2])+'</span><span style="color:'+CK.stop+'">−$'+Math.round(s[4])+'</span></div><div class="sr"><span style="color:'+CK.tp+'">TARGET</span><span>'+f2(s[3])+'</span><span style="color:'+CK.tp+'">+$'+Math.round(s[5])+'</span></div></div>');}
+ else setH('csig','<div class="cpos"><span>Signal</span><b>No signal right now</b></div>');
+ const ps=d.pos||[];setH('cpos',ps.length?ps.map(p=>'<div class="cpos"><span>Open <b>'+(p[0]?'BUY':'SELL')+' ×'+p[1]+'</b> · avg <b>'+f2(p[3])+'</b></span><b class="'+(p[4]>=0?'g':'r')+'">'+(p[4]>=0?'+':'−')+'$'+Math.abs(p[4]).toFixed(2)+'</b></div>').join(''):'<div class="cpos"><span>Open trades</span><b>None</b></div>');
+}
+async function cpoll(){if(!key||document.hidden||!$('p-chart').classList.contains('on'))return;try{const r=await fetch(url('/chart'),{cache:'no-store'});if(r.ok){const d=await r.json();if(d&&d.tf&&Number(d.tf)!==ctfM){fetch(url('/ctl/ctf'),{method:'PUT',body:String(ctfM)}).catch(()=>{});if(!cdata)return;} crender(d&&Number(d.tf)===ctfM?d:cdata);}}catch(e){}}
+ctfMark(); setInterval(cpoll,3000); addEventListener('resize',cdraw);
+document.querySelector('nav button[data-p="chart"]').addEventListener('click',()=>setTimeout(cpoll,60));
 poll(); setInterval(poll,2000); document.addEventListener('visibilitychange',()=>{if(!document.hidden)poll();});
 }
 </script></body></html>
