@@ -172,7 +172,7 @@ nav button.on{color:var(--navy);font-weight:700}
 <section class="page" id="p-market">
   <h1>Market</h1>
   <div class="white"><div class="lbl" id="msym">Gold now</div><div class="big" id="mpx">—</div><div class="g" style="font-size:14px;font-weight:600" id="mchg"></div></div>
-  <div class="card" style="padding:4px 14px"><div class="hl" id="hlgrid"></div></div>
+  <div class="card" style="padding:4px 14px"><div class="hl" id="hlgrid"></div><div class="m" style="font-size:12px;padding:8px 2px 10px">1m to 4h: the last finished candle. Day, week, month and year: so far.</div></div>
   <div class="card">
     <div class="row"><span class="m">Trend H1 · M15 · bot</span><b id="mtrend">—</b></div>
     <div class="row"><span class="m">Next news</span><b class="o" id="mnews">—</b></div>
@@ -318,12 +318,12 @@ function cdraw(){const d=cdata,cv=$('cv');if(!d||!d.c||!d.c.length||!cv.clientWi
  const pyNow=vOff===0?Y(d.px||cs[N-1][4]):-99;x.font='11px -apple-system,Arial';for(let v=Math.ceil(mn/step)*step;v<mx;v+=step){const y=Y(v);x.strokeStyle=CK.grid;x.lineWidth=1;x.beginPath();x.moveTo(0,y);x.lineTo(R,y);x.stroke();if(Math.abs(y-pyNow)>13){x.fillStyle=CK.axis;x.fillText(f2(v),R+8,y+4);}}
  x.strokeStyle='rgba(15,27,51,.1)';x.beginPath();x.moveTo(R+.5,0);x.lineTo(R+.5,H);x.stroke();
  // zones: thick boxes, frame, tag outside the box
- zRects=[];const tags=[];
- zs.forEach((z,zi)=>{const kind=z[0],sell=kind===0||kind===2,fv=kind>=2,col=fv?CK.fvg:sell?CK.sell:CK.buy,fil=fv?CK.fvgF:sell?CK.sellF:CK.buyF;
+ zRects=[];const tags=[];const selTF=TFN[ctfM],ztf=z=>String(z[3]).split(' ').pop(),anyTF=zs.some(z=>ztf(z)===selTF);
+ zs.forEach((z,zi)=>{const kind=z[0],sell=kind===0||kind===2,fv=kind>=2,col=fv?CK.fvg:sell?CK.sell:CK.buy,fil=fv?CK.fvgF:sell?CK.sellF:CK.buyF,mine=anyTF&&ztf(z)===selTF,dim=anyTF&&!mine;
   if(z[2]<mn||z[1]>mx)return;let y0=Y(z[2]),y1=Y(z[1]);if(y1-y0<22){const m=(y0+y1)/2;y0=m-11;y1=m+11;}
   let i0=cs.findIndex(k=>k[0]>=z[4]);if(i0<0)i0=(z[4]<cs[0][0])?0:N-1;const x0=Math.max(0,X(i0)-bw);
-  x.fillStyle=fil;x.fillRect(x0,y0,R-x0,y1-y0);x.strokeStyle=col;x.lineWidth=selZ===zi?3:2;x.strokeRect(x0+1,y0+1,R-x0-2,y1-y0-2);
-  zRects.push({x0,y0:y0-20,x1:R,y1:y1+20,zi});tags.push({txt:(sell?'SELL ':'BUY ')+z[3],col,y:sell?y0-21:y1+3});});
+  x.globalAlpha=dim?.3:1;x.fillStyle=fil;x.fillRect(x0,y0,R-x0,y1-y0);if(mine){x.fillRect(x0,y0,R-x0,y1-y0);}x.strokeStyle=col;x.lineWidth=(selZ===zi||mine)?3.5:2;x.strokeRect(x0+1,y0+1,R-x0-2,y1-y0-2);x.globalAlpha=1;
+  zRects.push({x0,y0:y0-20,x1:R,y1:y1+20,zi});tags.push({txt:(sell?'SELL ':'BUY ')+z[3],col,y:sell?y0-21:y1+3,dim});});
  // open trades: entry line + label, stop line + label
  const lab=[];
  ps.forEach(p=>{const col=p[0]?CK.buy:CK.sell;if(p[3]>mn&&p[3]<mx){x.strokeStyle=col;x.lineWidth=1.6;x.beginPath();x.moveTo(0,Y(p[3]));x.lineTo(R,Y(p[3]));x.stroke();lab.push({txt:(p[0]?'BUY ':'SELL ')+Number(p[2]).toFixed(2)+' · '+f2(p[3])+' · '+(p[4]>=0?'+':'−')+'$'+Math.abs(p[4]).toFixed(2),col,y:Y(p[3])-9,solid:true});}
@@ -331,7 +331,7 @@ function cdraw(){const d=cdata,cv=$('cv');if(!d||!d.c||!d.c.length||!cv.clientWi
  // candles
  cs.forEach((k,i)=>{const up=k[4]>=k[1];x.strokeStyle=x.fillStyle=up?CK.up:CK.dn;x.lineWidth=1.2;x.beginPath();x.moveTo(X(i),Y(k[2]));x.lineTo(X(i),Y(k[3]));x.stroke();x.fillRect(X(i)-bw/2,Y(Math.max(k[1],k[4])),bw,Math.max(1.5,Math.abs(Y(k[1])-Y(k[4]))));});
  // tags on top, never on the price numbers
- let lastY=-99;tags.sort((a,b)=>a.y-b.y).forEach(t=>{let y=Math.max(t.y,lastY+20);y=Math.min(y,H-BOT-4);x.font='bold 11px -apple-system,Arial';const w=x.measureText(t.txt).width+14;pill(x,t.txt,t.col,R-w-6,y,true);lastY=y;});
+ let lastY=-99;tags.sort((a,b)=>a.y-b.y).forEach(t=>{let y=Math.max(t.y,lastY+20);y=Math.min(y,H-BOT-4);x.font='bold 11px -apple-system,Arial';const w=x.measureText(t.txt).width+14;x.globalAlpha=t.dim?.45:1;pill(x,t.txt,t.col,R-w-6,y,!t.dim);x.globalAlpha=1;lastY=y;});
  lastY=-99;lab.sort((a,b)=>a.y-b.y).forEach(t=>{const y=Math.max(t.y,lastY+20);pill(x,t.txt,t.col,6,y,t.solid);lastY=y;});
  // live price
  if(vOff===0){const px=d.px||cs[N-1][4],ly=Y(px);x.strokeStyle='rgba(15,27,51,.35)';x.setLineDash([2,3]);x.beginPath();x.moveTo(X(N-1),ly);x.lineTo(R,ly);x.stroke();x.setLineDash([]);x.fillStyle=CK.gold;x.fillRect(R,ly-9,AX,18);x.fillStyle='#fff';x.font='bold 11px -apple-system,Arial';x.fillText(f2(px),R+7,ly+4);}
