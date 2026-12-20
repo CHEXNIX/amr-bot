@@ -14,6 +14,7 @@ body{padding:env(safe-area-inset-top) 0 calc(env(safe-area-inset-bottom) + 86px)
 header{display:flex;justify-content:space-between;align-items:center;padding:6px 4px 14px}
 .brand{font-size:24px;font-weight:800;letter-spacing:.6px}
 .brand small{display:block;font-size:12px;font-weight:500;color:var(--mut);letter-spacing:0}
+.mk{display:flex;gap:2px;padding:3px;border-radius:20px;background:var(--card);border:1px solid var(--bd);margin-left:auto;margin-right:8px}.mk button{border:0;background:none;font-family:inherit;font-size:12px;font-weight:600;padding:6px 11px;border-radius:16px;color:inherit;opacity:.55;letter-spacing:.5px}.mk button.on{background:#0f1b33!important;color:#fff!important;opacity:1!important}.brand,.pill,.mk{white-space:nowrap}.brand{font-size:19px}.pill{padding:7px 10px;font-size:12px}
 .pill{display:flex;align-items:center;gap:7px;font-size:13px;padding:7px 12px;border-radius:20px;background:var(--card);border:1px solid var(--bd)}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--mut)}
 .live .dot{background:var(--g);animation:pulse 1.8s infinite}
@@ -145,7 +146,7 @@ nav button.on{color:var(--navy);font-weight:700}
 .tg{font-size:11px;font-weight:800;padding:3px 8px;border-radius:7px;color:#fff;margin-right:6px}
 </style></head><body>
 <div class="wrap">
-<header><div class="brand">AMR BOT<small id="acct">Connecting…</small></div><div class="pill" id="conn"><span class="dot"></span><span id="connt">Offline</span></div></header>
+<header><div class="brand">AMR BOT<small id="acct">Connecting…</small></div><div class="mk" id="mk"><button data-k="">GOLD</button><button data-k="-btc">BTC</button></div><div class="pill" id="conn"><span class="dot"></span><span id="connt">Offline</span></div></header>
 
 <section class="page on" id="p-home">
   <div class="white" id="hero">
@@ -232,7 +233,8 @@ const saveKey=v=>{try{localStorage.setItem('amrkey',v)}catch(e){} document.cooki
 let key='';try{key=localStorage.getItem('amrkey')||''}catch(e){} if(!key)key=ck();
 if(location.hash.length>10&&location.hash!=='#reset')key=location.hash.slice(1);
 if(key)saveKey(key); if(location.hash)history.replaceState(null,'',location.pathname);
-const url=p=>DB+encodeURIComponent(key)+p+'.json';
+let mk='';try{mk=localStorage.getItem('amrmk')||''}catch(e){}
+const url=p=>DB+encodeURIComponent(key+mk)+p+'.json';
 // ---------- tabs
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{vib();document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id==='p-'+b.dataset.p));scrollTo({top:0,behavior:'smooth'});});
 // ---------- settings folds
@@ -421,5 +423,7 @@ window.amrChart={get z(){return zRects},get d(){return cdata},redraw:()=>cdraw()
 ctfMark(); setInterval(cpoll,3000); addEventListener('resize',cdraw);
 document.querySelector('nav button[data-p="chart"]').addEventListener('click',()=>setTimeout(cpoll,60));
 poll(); setInterval(poll,2000); document.addEventListener('visibilitychange',()=>{if(!document.hidden)poll();});
+(function(){const bs=document.querySelectorAll('#mk button');bs.forEach(b=>b.classList.toggle('on',b.dataset.k===mk));
+bs.forEach(b=>b.onclick=()=>{if(b.dataset.k===mk)return;try{localStorage.setItem('amrmk',b.dataset.k)}catch(e){}location.reload();});})();
 }
 </script></body></html>
