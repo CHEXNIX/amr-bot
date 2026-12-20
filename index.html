@@ -146,7 +146,7 @@ nav button.on{color:var(--navy);font-weight:700}
 .tg{font-size:11px;font-weight:800;padding:3px 8px;border-radius:7px;color:#fff;margin-right:6px}
 </style></head><body>
 <div class="wrap">
-<header><div class="brand">AMR BOT<small id="acct">Connecting…</small></div><div class="mk" id="mk"><button data-k="">GOLD</button><button data-k="-btc">BTC</button></div><div class="pill" id="conn"><span class="dot"></span><span id="connt">Offline</span></div></header>
+<header><div class="brand">AMR BOT<small id="acct">Connecting…</small></div><div class="mk" id="mk"><button data-k="">GOLD</button><button data-k="/btc">BTC</button></div><div class="pill" id="conn"><span class="dot"></span><span id="connt">Offline</span></div></header>
 
 <section class="page on" id="p-home">
   <div class="white" id="hero">
@@ -233,8 +233,8 @@ const saveKey=v=>{try{localStorage.setItem('amrkey',v)}catch(e){} document.cooki
 let key='';try{key=localStorage.getItem('amrkey')||''}catch(e){} if(!key)key=ck();
 if(location.hash.length>10&&location.hash!=='#reset')key=location.hash.slice(1);
 if(key)saveKey(key); if(location.hash)history.replaceState(null,'',location.pathname);
-let mk='';try{mk=localStorage.getItem('amrmk')||''}catch(e){}
-const url=p=>DB+encodeURIComponent(key+mk)+p+'.json';
+let mk='';try{mk=localStorage.getItem('amrmk')||''}catch(e){} if(mk&&mk!=='/btc')mk='/btc';
+const url=p=>DB+encodeURIComponent(key)+mk+p+'.json';
 // ---------- tabs
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{vib();document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id==='p-'+b.dataset.p));scrollTo({top:0,behavior:'smooth'});});
 // ---------- settings folds
