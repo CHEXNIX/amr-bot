@@ -15,6 +15,15 @@ header{display:flex;justify-content:space-between;align-items:center;padding:6px
 .brand{font-size:24px;font-weight:800;letter-spacing:.6px}
 .brand small{display:block;font-size:12px;font-weight:500;color:var(--mut);letter-spacing:0}
 .mk{display:flex;gap:2px;padding:3px;border-radius:20px;background:var(--card);border:1px solid var(--bd);margin-left:auto;margin-right:8px}.mk button{border:0;background:none;font-family:inherit;font-size:12px;font-weight:600;padding:6px 11px;border-radius:16px;color:inherit;opacity:.55;letter-spacing:.5px}.mk button.on{background:#0f1b33!important;color:#fff!important;opacity:1!important}.brand,.pill,.mk{white-space:nowrap}.brand{font-size:19px}.pill{padding:7px 10px;font-size:12px}
+.onoff{display:flex;align-items:center;gap:12px;margin:12px 16px 0;padding:14px 16px;border-radius:18px;background:var(--card,#fff);border:1px solid var(--bd,#e5e5ea);box-shadow:0 2px 10px rgba(15,27,51,.06)}
+.onoff .oi{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:18px;color:#fff;background:#b8892b;flex:none}
+.onoff.btc .oi{background:#f7931a}.onoff.off .oi{background:#9aa0aa}
+.onoff .ot{flex:1;min-width:0}.onoff .ot b{display:block;font-size:16px}.onoff .ot small{display:block;font-size:12.5px;color:#1f9d55;margin-top:2px}
+.onoff.off .ot small{color:#d64545}
+.tg{position:relative;width:58px;height:34px;flex:none}.tg input{opacity:0;width:0;height:0;position:absolute}
+.tg i{position:absolute;inset:0;border-radius:34px;background:#c9ccd3;transition:background .2s}
+.tg i:before{content:"";position:absolute;left:3px;top:3px;width:28px;height:28px;border-radius:50%;background:#fff;box-shadow:0 2px 5px rgba(0,0,0,.25);transition:transform .2s}
+.tg input:checked+i{background:#1f9d55}.tg input:checked+i:before{transform:translateX(24px)}
 .pill{display:flex;align-items:center;gap:7px;font-size:13px;padding:7px 12px;border-radius:20px;background:var(--card);border:1px solid var(--bd)}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--mut)}
 .live .dot{background:var(--g);animation:pulse 1.8s infinite}
@@ -157,6 +166,8 @@ nav button.on{color:var(--navy);font-weight:700}
     <div style="display:flex;justify-content:space-between;font-size:13px;color:#6e6e73"><span id="goalt">Goal —</span><span id="goalp"></span></div>
     <div class="prog"><i id="gbar"></i></div>
   </div>
+  <div class="onoff" id="onoff"><div class="oi" id="onIco">◆</div><div class="ot"><b id="onT">Gold trading</b><small id="onS">ON · trading non-stop</small></div>
+    <label class="tg"><input type="checkbox" id="onSw" checked><i></i></label></div>
   <div class="grid">
     <div class="tile"><span class="ico">◎</span><span class="lbl">Gold now</span><b id="px">—</b></div>
     <div class="tile"><span class="ico">%</span><span class="lbl">Win rate</span><b id="wr">0%</b></div>
@@ -277,6 +288,7 @@ function render(s){
  setT('acct',(s.demo?'Demo':'REAL')+' · '+(s.acct||''));
  roll('bal',s.bal||0,money); spark(s.eq||s.bal||0);
  window.lastSym=s.sym||window.lastSym; const d=s.day||0; setT('day',(d>=0?'▲ Today +':'▼ Today ')+money(d)+' · '+(d>=0?'+':'')+(s.pct||0).toFixed(1)+'%'); $('day').style.color=d>=0?'#4ade80':'#ff8a8a';
+ paintOn(!(s.cur&&s.cur.ON===false));
  const goal=(s.cur&&s.cur.goal)||0,st=s.start||s.bal||0,gp=goal>st?Math.max(0,Math.min(100,(s.bal-st)/(goal-st)*100)):0;
  setT('goalt',goal?'Goal '+money(goal).replace('.00',''):'No goal'); setT('goalp',gp.toFixed(1)+'%'); $('gbar').style.width=gp+'%';
  if(s.px){roll('px',Number(s.px),p2);roll('mpx',Number(s.px),p2);}
@@ -301,6 +313,8 @@ function render(s){
 }
 async function poll(){ if(!key)return; try{const r=await fetch(url('/status'),{cache:'no-store'}); if(r.ok){const s=await r.json(); if(s)render(s); else setT('st','Waiting for the bot…');}}catch(e){$('conn').className='pill';setT('connt','No internet');} }
 async function cmd(a,l){vib();try{const r=await fetch(url('/ctl/cmd'),{method:'PUT',body:JSON.stringify({id:Date.now(),a})});toast(r.ok?l+' sent':'Could not send');setTimeout(poll,2500);}catch(e){toast('No internet');}}
+function paintOn(on){const b=$('onoff'),nm=mk?'Bitcoin':'Gold';if(window.onBusy)return;b.classList.toggle('btc',!!mk);b.classList.toggle('off',!on);$('onSw').checked=on;$('onIco').textContent=mk?'₿':'◆';setT('onT',nm+' trading');setT('onS',on?'ON · trading non-stop':'OFF · no new trades');}
+$('onSw').onchange=async e=>{vib();const on=e.target.checked;window.onBusy=false;paintOn(on);window.onBusy=true;try{const r=await fetch(url('/ctl/set'),{method:'PATCH',body:JSON.stringify({ON:on,v:Date.now()})});toast(r.ok?((mk?'Bitcoin':'Gold')+(on?' trading ON':' trading OFF')):'Could not save');}catch(x){toast('No internet');}setTimeout(()=>{window.onBusy=false;},6000);};
 $('brun').onclick=()=>cmd('run','Run'); $('bpause').onclick=()=>cmd('pause','Pause');
 const askClose=()=>{vib();$('mclose').classList.add('show');}; $('bclose').onclick=askClose; $('bclose2').onclick=askClose;
 $('cno').onclick=()=>$('mclose').classList.remove('show'); $('cyes').onclick=()=>{$('mclose').classList.remove('show');cmd('closeall','Close all');};
